@@ -1,0 +1,230 @@
+/* Inter with its display cut (optical size), for the large titles; the app's colours and its two themes. */
+@import "../styles/base.css";
+
+/* Latin letters only: these pages are in French and English. */
+@font-face {
+  font-family: "Inter Variable";
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2") format("woff2-variations");
+}
+
+:root {
+  --edge: max(24px, calc((100vw - 1280px) / 2));
+  /* The app's accent, dark enough in both themes for white text. */
+  --button: #0a5fe0;
+  color-scheme: light;
+}
+[data-theme="dark"] { color-scheme: dark; }
+[data-theme="light"] .only-dark, [data-theme="dark"] .only-light, :root:not([data-theme]) .only-dark { display: none; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; background: var(--bg); }
+/* The app fills the window and scrolls inside; this page scrolls. */
+html, body { height: auto; min-height: 0; }
+body { margin: 0; overflow: visible; background: var(--bg); color: var(--text); font-family: var(--font-ui); font-size: 18px; line-height: 1.55; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(40px, 5vw, 68px); font-weight: 680; letter-spacing: -.04em; line-height: 1.04; text-wrap: balance; }
+h2 { font-size: clamp(30px, 3.1vw, 42px); font-weight: 640; letter-spacing: -.03em; line-height: 1.12; text-wrap: balance; }
+p, dd { color: var(--muted); text-wrap: pretty; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 5; padding: 10px 14px; background: var(--surface); }
+.skip:focus { top: 12px; }
+
+.top { min-height: 68px; position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 20px; padding: 13px var(--edge); border-bottom: 1px solid var(--line); background: var(--bg); font-size: 16px; font-weight: 500; }
+.top nav { display: flex; gap: 28px; margin: 0 auto 0 24px; }
+.top nav a, .language, footer a:not(.logo) { color: var(--muted); }
+.top nav a[aria-current] { color: var(--accent); }
+.top nav a:hover, .language:hover, .theme:hover, footer a:not(.logo):hover { color: var(--text); }
+.logo { display: inline-flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 640; letter-spacing: -.02em; }
+/* The wordmark, as in the app's header. */
+.logo b { background: linear-gradient(110deg, #0661df 8%, #007fc0 52%, #008b91 100%); background-clip: text; -webkit-background-clip: text; color: transparent; font-weight: inherit; }
+[data-theme="dark"] .logo b { background-image: linear-gradient(110deg, #68aaff, #39d8d0); }
+.repo { position: relative; display: inline-flex; align-items: center; gap: 7px; color: var(--muted); white-space: nowrap; }
+.repo:hover { color: var(--text); }
+.stars { font-variant-numeric: tabular-nums; }
+.stars[hidden] { display: none; }
+.stars b { font-weight: 600; }
+/* Read by screen readers only. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* An empty star that fills up with a burst, as when one is given: pointed at, or when the reader goes
+   down to a new section (is-starring, set by landing.ts). */
+.star { position: relative; display: grid; margin-left: 2px; --star: #e3a008; }
+.star path { fill: transparent; stroke: var(--star); stroke-width: 1.4; stroke-linejoin: round; transition: fill .2s; }
+.star i { position: absolute; top: 50%; left: 50%; width: 3px; height: 3px; margin: -1.5px; border-radius: 50%; opacity: 0; }
+.repo:is(:hover, :focus-visible, .is-starring) .star path { fill: var(--star); }
+.repo:is(:hover, :focus-visible, .is-starring) .star svg { animation: star-pop .55s cubic-bezier(.3, 1.6, .5, 1); }
+.repo:is(:hover, :focus-visible, .is-starring) .star i { animation: star-burst .6s .12s ease-out; }
+@keyframes star-pop { 0% { transform: scale(.4) rotate(-72deg); } 60% { transform: scale(1.35); } 100% { transform: none; } }
+@keyframes star-burst {
+  from { opacity: 1; color: var(--star); box-shadow: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to { opacity: 0; color: var(--star); box-shadow: 0 -15px, 13px -7px, 13px 8px, 0 15px, -13px 8px, -13px -7px; }
+}
+.theme { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--muted); }
+.open { display: inline-block; padding: 10px 18px; border-radius: 8px; background: var(--button); color: #fff; font-weight: 600; line-height: 1.3; white-space: nowrap; transition: background .15s; }
+.open:hover { background: color-mix(in srgb, var(--button) 84%, #000); }
+
+/* The diagram, whose cables draw themselves, and the cabinet its devices are in. Both stand on the page itself. */
+.hero { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) min(41vw, 570px); column-gap: 24px; padding: 64px var(--edge) 0; }
+.hero-text { grid-column: 1; }
+.hero p { max-width: 31em; margin-top: 20px; font-size: 20px; line-height: 1.5; }
+.start { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 28px 0 0; }
+.start .open { padding: 14px 24px; font-size: 18px; }
+.start small { color: var(--muted); font-size: 16px; }
+/* It stops where the cabinet begins once turned the most, which is further left than at rest. */
+.board { position: relative; grid-column: 1; align-self: end; margin: 60px -36px 0 -12px; }
+.board img { width: 100%; vertical-align: top; }
+.board .cables { position: absolute; inset: 0; }
+.board .cards { position: relative; filter: drop-shadow(0 5px 12px rgb(16 24 40 / 9%)); }
+/* The cabinet's foot stands on the bottom edge: the cable of the story comes out from under it. */
+.turn { position: relative; grid-column: 2; grid-row: 1 / 3; align-self: end; margin: -10px -24px -62px 0; }
+.turn img { display: block; width: 100%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-drag: none; }
+.turn img:active { cursor: grabbing; }
+.turn label { position: absolute; right: 12%; bottom: -8px; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 15px; white-space: nowrap; pointer-events: none; }
+.turn label svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.turn label:has(:focus-visible) { border-radius: 6px; outline: 3px solid var(--accent); outline-offset: 6px; }
+
+/* The story of one cable. It runs through the page (drawn by cable.ts) over the plan and under the rack's
+   devices, and each thing it reaches comes to life: nothing is framed, the cable holds it all together. */
+.story { position: relative; overflow: clip; padding: 190px var(--edge) 130px; --cord: #43c955; --cord-edge: #1d8234; }
+.story > section { position: relative; }
+.cable { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cable path { fill: none; stroke-linejoin: round; }
+.cable .edge { stroke: var(--cord-edge); stroke-width: 9; }
+.cable .core { stroke: var(--cord); stroke-width: 6; }
+.cable .shine { stroke: #ffffff66; stroke-width: 1.5; }
+.cable .air { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 2 9; stroke-linecap: round; }
+.cable .tip-plug { transition: opacity .3s; }
+.words { position: relative; z-index: 2; }
+.words p { max-width: 30em; margin-top: 18px; }
+.words h2 { font-size: clamp(34px, 4.2vw, 58px); letter-spacing: -.035em; line-height: 1.05; }
+.tab { display: flex; align-items: center; gap: 9px; margin-bottom: 18px; color: var(--accent); font-size: 16px; font-weight: 600; }
+.faces img, .floor img { width: 100%; }
+.floor .wifi { position: absolute; inset: 0; }
+
+#baies .words { padding-left: 110px; }
+.faces { position: relative; z-index: 2; margin-top: 64px; }
+.devices { position: relative; }
+/* Where the cable goes in: port 1, measured on the picture. */
+.port { position: absolute; left: 4.45%; top: 23.8%; }
+/* The ports answer to the pointer, as in the app (ports.ts). */
+.live-port { position: absolute; z-index: 2; padding: 0; }
+.live-port:focus-visible { outline: none; }
+.cord-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .35s; }
+.cord-layer path { fill: none; }
+.cord-layer .halo { stroke: var(--cord); stroke-width: 9; opacity: .28; }
+.cord-layer .cord-edge { stroke: var(--cord-edge); stroke-width: 4.6; }
+.cord-layer .cord { stroke: var(--cord); stroke-width: 3; }
+.cord-layer .ring { fill: none; stroke: var(--accent); stroke-width: 2.2; }
+.is-waiting .cord-layer { opacity: 0; }
+/* What the app says of the port, as in its own tooltip. */
+.tip { --at: 4.5%; position: absolute; left: calc(var(--at) + 5.5%); top: 54%; z-index: 1; display: grid; grid-template-columns: auto auto; gap: 6px 30px; margin: 0; padding: 12px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: 0 10px 30px rgb(16 24 40 / 16%); font-size: 15.5px; line-height: 1.35; white-space: nowrap; translate: 0 -50%; pointer-events: none; transition: opacity .3s, left .18s ease-out; }
+.tip dt { grid-column: 1 / -1; font-weight: 600; }
+.tip dd { margin: 0; }
+.tip dd[hidden] { display: none; }
+.tip small { display: block; color: var(--muted); font-size: 13px; }
+.is-waiting .tip { opacity: 0; }
+
+#plans { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; margin-top: 170px; }
+.floor { position: relative; margin-right: -70px; }
+.spot { position: absolute; left: 51.5%; top: 38.1%; }
+.floor .wifi { clip-path: circle(90% at 51.5% 46%); transition: clip-path 1.4s cubic-bezier(.3, 0, .3, 1); }
+.is-waiting .floor .wifi { clip-path: circle(0% at 51.5% 46%); }
+.name { position: absolute; left: 54.5%; top: 34%; z-index: 2; padding: 6px 12px; border-radius: 8px; background: var(--surface); box-shadow: 0 4px 16px rgb(16 24 40 / 18%); font-size: 15px; font-weight: 600; white-space: nowrap; transition: opacity .3s .3s; }
+.is-waiting .name { opacity: 0; }
+
+#adressage { display: grid; grid-template-columns: minmax(0, 700px) minmax(0, 1fr); align-items: center; gap: 110px; margin-top: 110px; }
+table { width: 100%; border-collapse: collapse; font-size: 18px; }
+caption { padding: 0 14px 14px; font-weight: 600; text-align: left; }
+th { padding: 8px 14px; color: var(--muted); font-size: 15px; font-weight: 500; text-align: left; }
+td { padding: 15px 14px; border-top: 1px solid var(--line); transition: background .4s, color .4s; }
+td:first-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.found td { background: var(--button); color: #fff; font-weight: 600; }
+.found td:first-child { border-radius: 8px 0 0 8px; }
+.found td:last-child { border-radius: 0 8px 8px 0; }
+.is-waiting .found td { background: transparent; color: inherit; font-weight: inherit; }
+
+#donnees .open { margin-top: 30px; padding: 14px 24px; font-size: 18px; }
+#donnees { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; gap: 60px; margin-top: 170px; }
+.unplugged { justify-self: end; width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.unplugged .plate { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.unplugged .jack { fill: #0d1218; stroke: #5d6b79; stroke-width: 1.5; }
+.unplugged .led { fill: #98a4b1; transition: fill .2s .25s; }
+.unplugged .cord-edge { fill: none; stroke: var(--cord-edge); stroke-width: 15; }
+.unplugged .cord { fill: none; stroke: var(--cord); stroke-width: 11; }
+.unplugged .boot { fill: var(--cord-edge); }
+.unplugged .shell { fill: #dfe7ee; stroke: #9fb0bf; stroke-width: 1.5; }
+.unplugged .latch { fill: #c3d0db; }
+.unplugged .pins { stroke: #d9a520; stroke-width: 3; }
+.unplugged .plug { transition: transform .7s .25s cubic-bezier(.5, -.5, .3, 1.2); }
+.is-waiting .unplugged .plug { transform: translateX(66px); }
+.is-waiting .unplugged .led { fill: var(--cord); }
+
+footer { padding: 56px var(--edge) 32px; border-top: 1px solid var(--line); font-size: 15px; }
+.foot { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 3fr)); gap: 40px 48px; }
+.foot-about p { max-width: 24em; margin-top: 14px; }
+footer h2 { font-size: 15px; font-weight: 600; letter-spacing: 0; }
+footer ul { display: grid; gap: 9px; margin: 14px 0 0; padding: 0; list-style: none; }
+.foot-line { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; }
+
+/* Legal notice, privacy policy and terms: a page of text each. */
+.legal { max-width: 868px; margin: 0 auto; padding: 44px 24px 90px; }
+.legal nav { display: flex; justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--line); font-size: 15.5px; white-space: nowrap; font-weight: 500; }
+.legal nav a { margin-bottom: -1px; padding: 8px 0 12px; border-bottom: 2px solid transparent; color: var(--muted); }
+.legal nav a:hover { color: var(--text); }
+.legal nav a[aria-current] { border-color: var(--accent); color: var(--accent); }
+.legal h1 { margin: 44px 0 36px; font-size: clamp(32px, 4vw, 46px); }
+.legal h2 { margin: 32px 0 8px; font-size: 20px; letter-spacing: -.01em; }
+.legal p a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.legal article > p { margin-top: 28px; }
+.legal details { margin-top: 24px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.legal summary { font-weight: 600; cursor: pointer; }
+.legal pre { margin: 16px 0 0; font: 14px/1.6 var(--font-mono); white-space: pre-wrap; }
+.legal p { color: var(--text); font-size: 17px; line-height: 1.65; }
+
+/* The header tightens, then loses its menu. */
+@media (max-width: 1240px) { .top nav { gap: 20px; margin-left: 8px; white-space: nowrap; } }
+@media (max-width: 1040px) { .top .inner { display: none; } }
+@media (max-width: 1040px) { .legal nav { gap: 14px; font-size: 14px; } }
+@media (max-width: 900px) {
+  body { font-size: 17px; }
+  .top { gap: 14px; }
+  .hero { padding-top: 40px; }
+  .hero p { font-size: 18px; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .board { margin: 44px -12px 0 -6px; }
+  .turn { grid-column: 1; grid-row: auto; justify-self: center; width: min(88vw, 460px); margin: 28px 0 -34px; }
+  .story { padding-block: 120px 80px; }
+  .words h2 { font-size: 32px; }
+  #baies .words, #plans .words, #adressage .words { padding-left: 14px; }
+  .faces { margin: 32px -8px 0 14px; }
+  .tip { position: relative; left: 0; top: 0; margin: 14px 8px 0 0; padding: 12px 14px; font-size: 14px; white-space: normal; translate: none; }
+  #plans, #adressage, #donnees { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 110px; }
+  #adressage .words { order: -1; }
+  .floor { margin: 0 -12px 0 0; }
+  .name { font-size: 12.5px; padding: 4px 8px; }
+  .sheet { margin-left: 14px; }
+  table { font-size: 15px; }
+  th, td { padding-inline: 8px; }
+  td, caption { padding-block: 11px; }
+  .unplugged { justify-self: center; max-width: 340px; }
+  /* The footer lists the legal pages: no second list at the top of a small screen. */
+  .legal nav { display: none; }
+  .legal h1 { margin-top: 8px; }
+  .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-about { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .top { min-height: 65px; padding-inline: 16px; gap: 10px; }
+  .top .open { padding: 9px 12px; font-size: 15px; }
+  .logo { font-size: 19px; }
+  /* No room for both: the repository gives way to the button. */
+  .has-start .repo { display: none; }
+  .logo img { width: 28px; }
+  th:last-child, td:last-child { display: none; }
+  .found td:nth-child(2) { border-radius: 0 8px 8px 0; }
+}
+/* The narrowest phones: the first screen's button is enough, the header keeps its tools. */
+@media (max-width: 380px) { .top .open { display: none; } .has-start .repo { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .repo .star * { animation: none !important; } }

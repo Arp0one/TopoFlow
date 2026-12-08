@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 390" width="1060" height="390">
+<style>
+path { fill: none; stroke-width: 3.5; stroke-linecap: round; }
+.cable { animation: draw .55s ease-in-out both; }
+.pulse { stroke: #fff; stroke-dasharray: 2 70; opacity: 0; animation: flow 2.6s linear infinite, show .4s 3.4s forwards; }
+@keyframes draw { from { stroke-dashoffset: var(--length); } to { stroke-dashoffset: 0; } }
+@keyframes flow { to { stroke-dashoffset: -72; } }
+@keyframes show { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cable { animation: none; } .pulse { display: none; } }
+</style>
+<g transform="translate(16 20)">
+<path class="cable" d="M 256 64 L 416 64" stroke="rgb(13, 148, 136)" stroke-dasharray="160 160" style="--length:160;animation-delay:0.5s"/>
+<path class="cable" d="M 672 64 L 768 64" stroke="rgb(14, 165, 233)" stroke-dasharray="96 96" style="--length:96;animation-delay:1.0s"/>
+<path class="cable" d="M 896 128 L 896 186 Q 896 192 890 192 L 550 192 Q 544 192 544 198 L 544 224" stroke="rgb(14, 165, 233)" stroke-dasharray="443 443" style="--length:443;animation-delay:1.5s"/>
+<path class="cable" d="M 672 288 L 768 288" stroke="rgb(14, 165, 233)" stroke-dasharray="96 96" style="--length:96;animation-delay:2.0s"/>
+<path class="cable" d="M 416 288 L 256 288" stroke="rgb(14, 165, 233)" stroke-dasharray="160 160" style="--length:160;animation-delay:2.5s"/>
+<path class="pulse" d="M 256 64 L 416 64"/>
+<path class="pulse" d="M 672 64 L 768 64"/>
+<path class="pulse" d="M 896 128 L 896 186 Q 896 192 890 192 L 550 192 Q 544 192 544 198 L 544 224"/>
+<path class="pulse" d="M 672 288 L 768 288"/>
+<path class="pulse" d="M 416 288 L 256 288"/>
+</g>
+</svg>

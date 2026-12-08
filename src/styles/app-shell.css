@@ -1,0 +1,1199 @@
+/* The frame of the app: header, workspace rail on the left, project dialogs, export, help,
+   legal page, notifications (toasts), presentation mode, update banner. */
+
+.app-header {
+  flex-shrink: 0;
+  display: flex;
+  height: 58px;
+  min-height: 58px;
+  padding: 0 18px 0 13px;
+  gap: 16px;
+  align-items: center;
+  background: var(--bg);
+  border-top: 0;
+  box-shadow: none;
+  z-index: 20;
+  border-bottom: 1px solid transparent;
+}
+
+.brand {
+  font-family: "Inter Variable", sans-serif;
+  font-weight: 800;
+  font-size: 23px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  letter-spacing: normal;
+  min-width: 190px;
+  gap: 6px;
+  color: #102c46;
+  cursor: default;
+}
+
+.brand > span:first-child {
+  background: #174d68;
+  color: white;
+  border-radius: 10px;
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  margin-right: 10px;
+  box-shadow: 0 3px 8px #174d681c;
+}
+
+.project-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+  position: relative;
+}
+
+.project-title input {
+  text-overflow: ellipsis;
+  border-radius: 5px;
+  min-width: 80px;
+  width: min(320px, 100%);
+  max-width: none;
+  font-size: 15px;
+  font-weight: 450;
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.project-title input:hover {
+  border-color: var(--line);
+  background: var(--hover);
+}
+
+.project-name-error {
+  position: absolute;
+  z-index: 1100;
+  top: calc(100% + 4px);
+  left: 5px;
+  width: min(390px, calc(100vw - 32px));
+  padding: 7px 10px;
+  border: 1px solid var(--danger);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 0 4px 14px #1934411c;
+  color: var(--danger);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.project-tag {
+  letter-spacing: normal;
+  background: var(--hover);
+  border: 1px solid var(--line);
+  padding: 4px 7px;
+  border-radius: 5px;
+}
+
+.project-symbol {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 36px;
+  flex-shrink: 0;
+  background: var(--hover);
+  color: var(--accent);
+  border-radius: 6px;
+}
+
+.search {
+  margin: 3px 15px 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 6px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 9px 8px;
+  color: #8c9bab;
+}
+
+.search input {
+  border: 0;
+  background: transparent;
+  min-width: 0;
+  width: 100%;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+.search input::placeholder {
+  color: #95a0af;
+}
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-list .project-open {
+  display: flex;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  color: var(--text);
+}
+
+.project-list .project-open > span:nth-child(2) {
+  flex: 1;
+}
+
+.project-list strong {
+  font-size: 13px;
+}
+
+.project-list small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.toast.error {
+  border-color: #d9a6a6;
+}
+
+.loading h1 {
+  font-family: "Inter Variable", sans-serif;
+}
+
+.loading p {
+  color: var(--muted);
+}
+
+@media (max-width: 1200px) {
+  .project-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .brand {
+    font-size: 21px;
+  }
+  .search {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+}
+
+@media (max-width: 680px) {
+  .brand {
+    font-size: 18px;
+  }
+  .brand > span:first-child {
+    width: 30px;
+    height: 30px;
+    margin-right: 7px;
+  }
+  .brand svg {
+    width: 20px;
+  }
+  .project-title .project-tag {
+    display: none;
+  }
+  .app-header .primary svg:last-child {
+    display: none;
+  }
+  .app-header > .primary > span {
+    display: none;
+  }
+  .project-list .project-open {
+    padding: 12px;
+  }
+  .toast {
+    width: 90%;
+  }
+}
+
+[data-theme="dark"] .app-header {
+  border-top: 0;
+}
+
+/* Compact wordmark aligned with the supplied blue/turquoise symbol. */
+
+.brand-symbol {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.brand-name {
+  font-size: 25px;
+  letter-spacing: normal;
+  font-feature-settings: "ss01";
+}
+
+[data-theme="dark"] .brand {
+  color: var(--text);
+}
+
+[data-theme="dark"] .brand .brand-light {
+  background-image: linear-gradient(110deg, #68aaff, #39d8d0);
+}
+
+@media (max-width: 680px) {
+  .brand {
+    min-width: 0;
+    gap: 3px;
+  }
+  .brand-symbol {
+    width: 36px;
+    height: 36px;
+  }
+  .brand-name {
+    font-size: 20px;
+    letter-spacing: normal;
+  }
+}
+
+.field>span,
+.field>label,
+.search input,
+.text-button {
+  font-size: var(--type-label);
+}
+
+.brand-name {
+  line-height: 1;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.brand .brand-light {
+  background: linear-gradient(110deg, #0661df 8%, #007fc0 52%, #008b91 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+/* A visible locale indicator with the same proportions as header actions. */
+
+.language-flag {
+  width: 24px;
+  height: 16px;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #102c461a;
+}
+
+/* Shared spacing and interaction treatment across the editor chrome. */
+
+.app-header .project-title input {
+  padding: 8px 10px;
+  border-radius: 7px;
+}
+
+.app-header .icon-button {
+  width: 38px;
+  height: 38px;
+}
+
+.app-header .primary {
+  min-height: 38px;
+  font-size: 14px;
+}
+
+@media (max-width: 680px) {
+  .app-header .project-title input {
+    padding: 7px 4px;
+  }
+  .language-flag {
+    width: 21px;
+    height: 14px;
+  }
+}
+
+@media (max-width: 680px) {
+  .app-header .project-title { min-width: 55px; }
+  .app-header .project-title input { width: 100%; }
+}
+
+/* Dark: blue-grey, three surface levels (canvas --bg < panels --surface < cards, menus and
+   fields --node/--input), off-white text; every text colour meets WCAG AA on all three levels. */
+
+.app{
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 500px;
+}
+
+.app-header .brand{
+  min-width: 0;
+  gap: 8px;
+}
+
+.app-header .brand-symbol{
+  width: 34px;
+  height: 36px;
+}
+
+.app-header .brand-name{
+  font-size: 23px;
+  font-weight: 550;
+  letter-spacing: -0.6px;
+}
+
+.app-header .brand-version{
+  text-decoration: none;
+  align-self: center;
+  margin-left: -2px;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.app-header .brand-version:hover{ border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); color: var(--accent); }
+
+.language-menu-wrap{
+  position: relative;
+  flex-shrink: 0;
+}
+
+.language-menu{
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 7px);
+  right: 0;
+  width: max-content;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px #17283a1c;
+}
+
+.language-menu-item{
+  display: flex;
+  width: 100%;
+  min-height: 36px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px 0 9px;
+  border-radius: 4px;
+  color: var(--text);
+  text-align: left;
+  font-size: 13px;
+}
+
+.language-menu-item:hover,
+.language-menu-item[aria-checked="true"]{
+  background: var(--hover);
+}
+
+.language-menu-item > span{
+  flex: none;
+}
+
+/* The tick sits right after the language name. */
+
+.language-menu-item > svg:last-child{
+  margin-left: -3px;
+  color: var(--accent);
+}
+
+.app-workspace-shell,
+.app-workspace-content{
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.workspace-rail{
+  width: 60px;
+  flex: 0 0 60px;
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid transparent;
+  background: var(--bg);
+  z-index: 9;
+}
+
+.workspace-rail-main,
+.workspace-rail-bottom{
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.workspace-rail-item{
+  display: grid;
+  color: var(--muted);
+  position: relative;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 12px;
+}
+
+.workspace-rail-item:hover{
+  background: var(--hover);
+}
+
+.workspace-rail-item.active{
+  color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgb(16 24 40 / 12%);
+}
+
+.workspace-rail-item span{
+  display: none;
+  position: absolute;
+  left: 54px;
+  top: 8px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: var(--text);
+  color: var(--surface);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.workspace-rail-item:hover span,
+.workspace-rail-item:focus-visible span{
+  display: block;
+}
+
+.workspace{
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+@media (max-width: 680px) {
+  .app-header{
+    height: 50px;
+    min-height: 50px;
+    flex-wrap: nowrap;
+    gap: 7px;
+    padding: 0 9px;
+  }
+  .app-header .brand-name,
+  .app-header .brand-version{
+    display: none;
+  }
+  .app-header .brand{
+    min-width: 0;
+  }
+  .app-header .brand-symbol{
+    width: 28px;
+    height: 30px;
+  }
+  .project-title input{
+    min-width: 0;
+    font-size: 13px;
+    padding: 5px;
+  }
+  .app-header .primary{
+    padding: 6px 8px;
+  }
+  .app-header .primary > span,
+.app-header .primary > svg:last-child{
+    display: none;
+  }
+  .workspace-rail{
+    width: 44px;
+    flex-basis: 44px;
+    padding: 10px 4px;
+  }
+}
+
+.legal-page{ display: flex; flex-direction: column; min-height: 0; max-height: min(76vh, 760px); }
+
+.legal-tabs{ display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 18px 0; border-bottom: 1px solid var(--line); }
+
+.legal-tabs button{ min-height: 36px; padding: 0 10px; border-bottom: 2px solid transparent; color: var(--muted); }
+
+.legal-tabs button[aria-current="page"]{ color: var(--accent); border-bottom-color: var(--accent); }
+
+.legal-content{ overflow: auto; padding: 18px 22px 26px; color: var(--text); }
+
+.legal-content h1{ margin: 0 0 18px; font-size: 22px; font-weight: 650; }
+
+.legal-content section{ margin: 0 0 20px; }
+
+.legal-content h2{ margin: 0 0 7px; font-size: 15px; font-weight: 650; }
+
+.legal-content p{ margin: 0 0 7px; color: var(--text); font-size: 13px; line-height: 1.65; white-space: pre-line; }
+
+.legal-content p:has(+ p){ margin-bottom: 7px; }
+
+.project-list .project-unreadable .project-symbol{ color: var(--danger); }
+
+.project-list .project-open:hover{
+  background: var(--hover); border-color: color-mix(in srgb, var(--accent) 42%, var(--line)); }
+
+.loading{
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column; color: var(--accent); }
+
+.toast.error,
+.field-error{ color: var(--danger); }
+
+/* Transient notices float just under the header, centred, so they never cover the canvas toolbar or the project name. */
+
+.toast{
+  display: flex;
+  border: 1px solid #b8d2c8;
+  background: var(--surface);
+  border-radius: 9px;
+  font-size: 13px;
+  align-items: center;
+  gap: 15px;
+  position: fixed;
+  top: 60px;
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 8px 8px 8px 16px;
+  box-shadow: 0 8px 30px #19344126;
+}
+
+.toast .icon-button{ width: 28px; height: 28px; }
+
+/* The header is a flex item with a z-index, so it is its own stacking context: keep its menus above side panels. */
+
+/* Two equal positions; a pill slides under the active one. */
+.mode-switch{
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  flex-shrink: 0;
+  padding: 3px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+.mode-switch::before{
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgb(16 24 40 / 16%);
+  transition: transform var(--motion-base) var(--ease-out);
+}
+
+.mode-switch:has(button:last-child[aria-pressed="true"])::before{ transform: translateX(100%); }
+
+[data-theme="dark"] .mode-switch::before{ background: var(--node); }
+
+.mode-switch button{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.mode-switch button:hover{ color: var(--text); }
+
+.mode-switch button[aria-pressed="true"]{ color: var(--accent); }
+
+.mode-switch button:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.preferences-button{
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+}
+
+.preferences-button:hover,
+.preferences-button[aria-expanded="true"]{ background: var(--hover); }
+
+.export-button{ position: relative; }
+
+.export-badge{
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--warning);
+}
+
+@media (max-width: 760px){
+  .mode-switch button{ padding: 0 8px; }
+  .mode-switch button span{ display: none; }
+}
+
+/* Title block settings: a discreet line at the end of the export dialog, compact fields when enabled. */
+
+.title-block{ display: grid; gap: 8px; margin: 6px 0 0; padding: 10px 0 0; border: 0; border-top: 1px solid var(--line); }
+
+.title-block-head{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.title-block-head small{ color: var(--muted); font-size: 11.5px; }
+
+.title-block-body{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 8px 12px;
+  margin-top: 2px;
+}
+
+.title-block-title{ grid-column: 1 / -1; }
+
+.title-block-body .field{ margin: 0; gap: 3px; }
+
+.title-block-body .field > span{ color: var(--muted); font-size: 11.5px; }
+
+.title-block-body .field input{ height: 30px; padding: 0 9px; font-size: 12.5px; }
+
+/* Header: editable project name (pencil on hover, ellipsis), save status, search button. */
+
+/* The field grows with the name (an invisible copy sizes the grid cell), up to 320 px, so the
+   save status sits right after it. */
+
+.project-title-field{ position: relative; display: inline-grid; align-items: center; min-width: 0; max-width: min(320px, 100%); }
+
+.project-title-field::after{ content: attr(data-value) " "; grid-area: 1 / 1; box-sizing: border-box; max-width: 320px; height: 0; padding: 0 10px; border: 1px solid transparent; overflow: hidden; visibility: hidden; white-space: pre; font-size: 15px; font-weight: 550; }
+
+/* Room for the pencil (hover) or the counter (editing) only when they are shown, so the save
+   tick sits right after the name the rest of the time. */
+
+.project-title-field:has(input:not(:disabled)):hover::after{ padding-right: 28px; }
+
+/* Room for the counter while typing, also with the pointer still over the field (same weight as the hover rule). */
+.project-title-field:has(input:not(:disabled)):focus-within::after{ padding-right: 50px; }
+
+.app-header .project-title input{ grid-area: 1 / 1; width: 100%; min-width: 80px; padding-right: 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* The project zone would slide over the version. */
+@media (max-width: 1479px){
+  .app-header .brand-version{ display: none; }
+}
+
+@media (max-width: 1319px){
+  /* Less room: the logo symbol alone, the project zone matters more. */
+  .app-header .brand-name{ display: none; }
+}
+
+@media (max-width: 1099px){
+  /* The save action becomes its icon (the tooltip keeps the words), the name gives way. */
+  .save-status.is-unlinked > span{ display: none; }
+  .project-title-field{ overflow: hidden; }
+  .app-header .project-title input{ min-width: 0; }
+}
+
+@media (min-width: 1100px){
+  /* From tablet width: the search gives way first, so the name and the save action stay readable. */
+  .app-header .project-title{ flex: 0 0 auto; }
+  /* Search, mode, tools and Exporter stay grouped on the right. */
+  .app-header .header-search{ margin-left: auto; }
+}
+
+/* The project zone: a chip holding the project switch, the name and the save status. */
+.app-header .project-title{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 42px;
+  margin-left: 6px;
+  padding: 0 12px 0 4px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
+  transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
+}
+.app-header .project-title:hover{ border-color: color-mix(in srgb, var(--accent) 28%, var(--line)); }
+.app-header .project-title:has(input:focus){
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.project-switch{
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) ease;
+}
+.project-switch:hover{ background: color-mix(in srgb, var(--accent) 22%, transparent); }
+
+.app-header .project-title input,
+.app-header .project-title input:hover,
+.app-header .project-title input:focus{ margin: 0; border-color: transparent !important; background: transparent; box-shadow: none; font-weight: 550; }
+
+/* The whole chip shows the focus (see :focus-within above): the field adds no ring of its own. */
+.app-header .project-title input:focus-visible{ outline: none; }
+
+.app-header .project-title input:hover:not(:disabled):not(:focus){ padding-right: 28px; }
+
+.project-title-pencil{ position: absolute; right: 10px; top: 50%; color: var(--muted); opacity: 0; transform: translateY(-50%); pointer-events: none; transition: opacity .14s ease; }
+
+.project-title-field:hover .project-title-pencil,
+.project-title-field:focus-within .project-title-pencil{ opacity: 1; }
+
+/* Character counter, shown in place of the pencil while the name is edited. */
+
+.app-header .project-title input:focus{ padding-right: 50px; }
+
+.project-title-counter{ position: absolute; right: 9px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; pointer-events: none; }
+
+.project-title-counter.is-near{ color: var(--warning); font-weight: 600; }
+
+.project-title-counter.is-full{ color: var(--danger); font-weight: 600; }
+
+/* The name field of a new project, its counter inside on the right. */
+.new-project-name{ position: relative; display: block; }
+
+.new-project-name input{ width: 100%; padding-right: 56px; }
+
+.save-status{ display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px; padding-left: 12px; border-left: 1px solid var(--line); color: var(--muted); font-size: 12px; white-space: nowrap; }
+
+/* A soft dot: green once saved, accent and pulsing while writing. */
+.save-status.is-saved > span,
+.save-status.is-saving > span{ min-width: 64px; }
+
+button.save-status{ padding-right: 0; border-width: 0 0 0 1px; border-style: solid; border-color: var(--line); background: transparent; font: inherit; font-size: 12px; cursor: pointer; }
+
+button.save-status:hover{ color: var(--text); }
+
+/* Only in this browser so far: an action, not a state. */
+.save-status.is-unlinked{ color: var(--accent); font-weight: 600; }
+
+button.save-status.is-unlinked:hover{ color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* The file menu under « Enregistré ». */
+.save-menu{ position: relative; display: inline-flex; flex: 0 0 auto; }
+
+.save-menu-list{
+  position: absolute;
+  top: calc(100% + 12px);
+  right: -8px;
+  z-index: 30;
+  display: grid;
+  width: 250px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 10px 28px rgb(16 24 40 / 18%);
+  animation: pop-in var(--motion-fast) var(--ease-out);
+}
+
+.save-menu-file{ display: flex; align-items: center; gap: 8px; margin: 0 0 4px; padding: 6px 8px 8px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+
+.save-menu-file span{ overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.save-menu-list button{ display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; }
+
+.save-menu-list button:hover{ background: var(--hover); }
+
+/* Needs the user: agreement for the file, or many changes without any copy. */
+.save-status.is-due{ color: var(--warning); font-weight: 600; }
+
+.save-status.is-due .save-dot{ background: var(--warning); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warning) 18%, transparent); }
+
+.save-dot{ flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 18%, transparent); }
+
+.save-status.is-saving .save-dot{ background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+
+.save-status.is-error{ gap: 6px; padding: 3px 9px 3px 7px; border-left-width: 1px; border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--danger) 12%, var(--surface)); color: var(--danger); font-size: 12px; font-weight: 600; }
+
+@media (prefers-reduced-motion: no-preference){
+  .save-status.is-saving .save-dot{ animation: save-dot-pulse 1s ease-in-out infinite; }
+}
+
+.header-search{ display: inline-flex; flex: 0 1 260px; min-width: 0; align-items: center; gap: 8px; height: 38px; padding: 0 7px 0 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--muted); }
+
+.header-search:hover{ border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); color: var(--text); }
+
+.header-search-label{ flex: 1; overflow: hidden; color: var(--muted); font-size: 14px; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+
+.header-search kbd{ padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--muted); font: 500 11px/1.4 inherit; white-space: nowrap; }
+
+@media (max-width: 680px){
+  .save-status.is-saved > span,
+  .save-status.is-saving > span,
+  .save-status.is-error > span,
+  .header-search-label,
+  .header-search kbd{ display: none; }
+  .header-search{ flex: 0 0 34px; width: 34px; justify-content: center; padding: 0; }
+  .save-status.is-error{ padding: 4px; }
+  .project-switch{ display: none; }
+  .project-title-field{ overflow: hidden; }
+  .app-header .project-title{ gap: 2px; margin-left: 0; padding: 0 6px 0 2px; }
+  .app-header .project-title input,
+  .app-header .project-title input:hover,
+  .app-header .project-title input:focus{ padding: 7px 2px; }
+  .save-status{ padding-left: 2px; border-left: 0; }
+  .app-header .project-title input{ min-width: 0; }
+  .language-button{ gap: 3px; padding: 0 5px; }
+  .language-button > span{ display: none; }
+}
+
+/* Export dialog: a narrow, compact sheet with a "Backup" section and a "This view" section. */
+
+.modal.export-dialog{ width: min(460px, calc(100vw - 32px)); }
+
+.export-dialog .modal-inner > .panel-heading{ padding: 12px 16px; }
+
+.export-dialog-body{ display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px; }
+
+/* Two cards, one per need: save the project, share a document. */
+.export-section{ display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 14px; background: var(--bg); }
+
+.export-section-head{ display: flex; align-items: flex-start; gap: 12px; }
+
+.export-section-icon{ display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+
+.export-save-actions{ display: flex; flex-wrap: wrap; gap: 8px; }
+
+.export-section h3{ margin: 0; color: var(--text); font-size: 14.5px; font-weight: 600; }
+
+.export-section-hint{ margin: 2px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+
+.export-last-copy{ color: var(--muted); font-size: 12px; }
+
+.export-last-copy.is-due{ color: var(--warning); font-weight: 600; }
+
+.export-last-copy .text-button{ padding: 0; color: var(--muted); font-size: 12px; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+
+.export-target{ margin: 0; gap: 4px; }
+
+.export-target select{ height: 34px; padding: 0 28px 0 10px; line-height: normal; }
+
+/* The section hint already says what the title block is for. */
+
+.export-dialog .title-block-head small{ display: none; }
+
+.export-formats{ display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 8px; }
+
+.export-format{ display: grid; justify-items: center; gap: 2px; padding: 12px 6px 10px; border: 1px solid transparent; border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; box-shadow: 0 1px 2px rgb(16 24 40 / 6%); transition: border-color var(--motion-fast) ease, transform var(--motion-fast) var(--ease-out); }
+
+.export-format strong{ font-size: 13.5px; font-weight: 600; }
+
+.export-format small{ color: var(--muted); font-size: 11.5px; }
+
+.export-format:hover:not(:disabled){ transform: translateY(-1px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+
+.export-format svg{ margin-bottom: 4px; color: var(--accent); }
+
+
+.export-dialog .title-block{ margin: 0; padding: 0; border-top: 0; }
+
+.export-busy{ margin: 0; color: var(--muted); font-size: 12px; }
+
+.export-save-actions .export-backup{ flex: 1 1 190px; }
+
+.export-module{ flex: 1 1 160px; min-height: 34px; border-radius: 10px; }
+
+/* Header language picker: current flag and code, menu with both languages. */
+
+.language-button{ display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; height: 38px; padding: 0 9px; border-radius: 7px; color: var(--text); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+
+.language-button:hover,
+.language-button[aria-expanded="true"]{ background: var(--hover); }
+
+.language-button .language-flag{ width: 20px; height: 14px; border-radius: 2px; }
+
+.language-chevron{ margin-left: -2px; color: var(--muted); transition: transform .14s ease; }
+
+.language-button[aria-expanded="true"] .language-chevron{ transform: rotate(180deg); }
+
+/* Medium widths: the search button keeps its shortcut but drops the text, so the project name keeps its room. */
+
+@media (max-width: 1100px) and (min-width: 681px){
+  .header-search{ flex: 0 0 auto; }
+  .header-search-label{ display: none; }
+}
+
+/* "My projects": a delete button beside each project, its confirmation, and erasing everything. */
+
+.project-row{ display: flex; align-items: stretch; gap: 6px; }
+
+.project-row .project-open{ flex: 1; min-width: 0; }
+
+.project-delete{ flex: none; align-self: center; color: var(--muted); }
+
+.project-delete:hover:not(:disabled){ color: var(--danger); }
+
+.project-delete:disabled{ opacity: .35; cursor: default; }
+
+.project-erase-confirm{ display: flex; flex-direction: column; gap: 10px; margin-top: 12px; padding: 12px; border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--line)); border-radius: 8px; background: color-mix(in srgb, var(--danger) 8%, var(--surface)); color: var(--text); font-size: 13px; }
+
+.project-erase-confirm p{ margin: 0; line-height: 1.5; }
+
+.project-erase-message{ display: flex; align-items: flex-start; gap: 10px; }
+
+.project-erase-message svg{ flex: none; margin-top: 1px; color: var(--danger); }
+
+.project-erase-actions{ display: flex; justify-content: flex-end; gap: 8px; }
+
+.project-erase-confirm button{ min-height: 32px; padding: 0 14px; }
+
+.project-erase-all{ display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; padding: 6px 0; border: 0; background: none; color: var(--danger); font-size: 12.5px; }
+
+.project-erase-all:hover:not(:disabled){ text-decoration: underline; }
+
+.project-erase-all:disabled{ opacity: .5; }
+
+/* Room for the presentation buttons (top right) above the Baies, Plans… headings and controls. */
+
+.app.is-presenting .special-workspace{ padding-top: 56px; }
+
+.presentation-actions{
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 60;
+  display: flex;
+  gap: 8px;
+}
+
+.presentation-exit{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--muted);
+  font-size: 12.5px;
+  opacity: .55;
+  transition: opacity .15s ease;
+}
+
+.presentation-exit:hover,
+.presentation-exit:focus-visible{ opacity: 1; color: var(--text); }
+
+.presentation-card{
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 60;
+  width: 320px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 8px 28px #0f1f3326;
+}
+
+.presentation-card header{ display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+
+.presentation-card header > div{ flex: 1; min-width: 0; }
+
+.presentation-card header strong{ display: block; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.presentation-card header small{ color: var(--muted); font-size: 12px; }
+
+.presentation-card header img{ width: 26px; height: 26px; object-fit: contain; border-radius: 22%; }
+
+.presentation-card-symbol.network-symbol{ width: 38px; height: 38px; flex: 0 0 38px; }
+
+.presentation-card dl{ display: grid; gap: 5px; margin: 0; font-size: 13px; }
+
+.presentation-card dl > div{ display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px; }
+
+.presentation-card dt{ color: var(--muted); }
+
+.presentation-card dd{ margin: 0; overflow-wrap: anywhere; }
+
+.presentation-card-services{ display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 0; padding: 0; list-style: none; }
+
+.presentation-card-services li{ display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; }
+
+.presentation-card-services img{ width: 13px; height: 13px; object-fit: contain; border-radius: 22%; }
+
+.presentation-card-notes{ margin: 10px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; white-space: pre-line; }
+
+/* Which view of the diagram to export, above the formats. */
+.export-views{ display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 10px; margin-bottom: 10px; }
+
+.export-views > span{ color: var(--muted); font-size: 12px; }
+
+.export-views > small{ grid-column: 2; color: var(--muted); font-size: 12px; }
+
+/* The customer version: a switch like the title block's, its hints under the label. */
+.export-redact{ display: grid; gap: 3px; margin-top: 8px; }
+
+.export-redact small{ padding-left: 33px; color: var(--muted); font-size: 11.5px; }
+
+.export-redact .export-redact-kept{ color: var(--warning); font-weight: 500; }
+
+/* Earlier versions of the project. */
+.history-dialog ul{ display: grid; gap: 4px; max-height: 240px; margin: 0 0 14px; padding: 0; overflow-y: auto; list-style: none; }
+
+.history-dialog li button{ display: flex; align-items: baseline; justify-content: space-between; width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 14px; }
+
+.history-dialog li button.active{ border-color: var(--accent); }
+
+.history-dialog small{ color: var(--muted); }
+
+.history-dialog h3{ margin: 0 0 6px; font-size: 15px; }
+
+.history-dialog section p{ margin: 0 0 6px; font-size: 14px; }
+
+/* Help: topics on the left, a screenshot with numbered markers and short steps on the right. */
+
+.modal.help-dialog{ width: min(1080px, calc(100vw - 32px)); }
+
+.help-guide{ display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 22px; padding: 16px 20px 20px; }
+
+.help-topics{ display: flex; flex-direction: column; gap: 2px; }
+
+.help-topics button{ display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 10px; border-radius: 7px; color: var(--muted); font-size: 14px; font-weight: 500; text-align: left; }
+
+.help-topics button:hover{ background: var(--hover); color: var(--text); }
+
+.help-topics button.is-active{ background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); font-weight: 600; }
+
+.help-topic{ display: grid; gap: 12px; align-content: start; min-width: 0; }
+
+.help-topic h3{ margin: 0; color: var(--text); font-size: 18px; }
+
+.help-figure{ position: relative; justify-self: center; width: min(100%, calc((100vh - 480px) * 1280 / 780)); min-width: min(100%, 420px); margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); box-shadow: 0 2px 10px #0f1f3314; }
+
+.help-figure img{ display: block; width: 100%; height: auto; }
+
+.help-marker{
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #e8590c;
+  box-shadow: 0 2px 6px #0000004d;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  transform: translate(-50%, -50%);
+  transition: transform .15s ease;
+  pointer-events: none;
+}
+
+.help-marker.is-highlighted{ transform: translate(-50%, -50%) scale(1.3); box-shadow: 0 0 0 6px #e8590c40, 0 2px 6px #0000004d; }
+
+.help-steps{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 18px; margin: 0; padding: 0; list-style: none; }
+
+.help-steps li{ display: flex; align-items: flex-start; gap: 9px; color: var(--text); font-size: 14px; line-height: 1.45; }
+
+.help-step-number{ display: grid; flex: none; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e8590c; color: #fff; font-size: 12px; font-weight: 700; }
+
+.help-tip{ display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 9px 12px; border-radius: 7px; background: color-mix(in srgb, var(--warning) 10%, transparent); color: var(--text); font-size: 13.5px; line-height: 1.45; }
+
+.help-tip svg{ flex: none; margin-top: 1px; color: color-mix(in srgb, var(--warning) 80%, var(--text)); }
+
+.help-pager{ display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; }
+
+.help-pager span{ color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.help-pager button{ display: inline-flex; align-items: center; gap: 4px; }
+
+.help-shortcuts{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px 24px; margin: 0; }
+
+.help-shortcuts > div{ display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+
+.help-shortcuts dt{ display: flex; gap: 5px; }
+
+.help-shortcuts dd{ margin: 0; color: var(--text); font-size: 14px; }
+
+.help-shortcuts kbd{ min-width: 26px; padding: 3px 8px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: var(--surface); color: var(--text); font: 600 12.5px/1.2 inherit; text-align: center; }
+
+@media (max-width: 760px) {
+  .help-guide{ grid-template-columns: 1fr; padding: 12px; }
+  .help-topics{ flex-direction: row; overflow-x: auto; }
+  .help-topics button{ flex: none; }
+  .help-marker{ width: 20px; height: 20px; font-size: 11px; }
+}
+
+/* A newer version of the installed app is ready (UpdateBanner). */
+
+.update-banner{
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(460px, calc(100vw - 32px));
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+  font-size: var(--type-label);
+}
+
+.update-banner > svg{ flex: none; color: var(--accent); }
+
+.update-banner .icon-button{ width: 28px; height: 28px; }
+
+[data-theme="dark"] .space-heading h1{ font-size: 20px; font-weight: 600; letter-spacing: -.015em; }

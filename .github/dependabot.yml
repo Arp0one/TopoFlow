@@ -1,0 +1,15 @@
+# Dependabot proposes a pull request when a dependency has an update, security fixes first.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # One pull request for all the development tools, instead of one per package.
+      development-tools:
+        dependency-type: development
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -1,0 +1,2281 @@
+/* Topology workspace: device library, diagram (React Flow nodes and cables), properties panel
+   (inspector), filters, quick search, zoom. */
+
+.library {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+}
+
+.library-scroll {
+  overflow: auto;
+  flex: 1;
+  padding: 0 12px 10px;
+  scrollbar-width: thin;
+}
+
+.library-section h3 {
+  text-transform: none;
+  letter-spacing: normal;
+  margin: 18px 7px 8px;
+}
+
+.library-item {
+  gap: 10px;
+  padding: 6px;
+}
+
+.library-item > span:first-child:where(:not(.network-symbol)) {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  color: #6c8196;
+}
+
+.library-item > span:nth-child(2) {
+  flex: 1;
+}
+
+.react-flow__node-device {
+  box-sizing: border-box;
+}
+
+.react-flow__handle {
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border: 1.5px solid #94b0c0;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+
+.device-node:hover .react-flow__handle,
+.is-selected .react-flow__handle {
+  opacity: 1;
+  background: #448da5;
+  border-color: #fff;
+  width: 10px;
+  height: 10px;
+}
+
+/* The zone keeps its own colour (written inline); the ring is the one of selected cards. */
+.container-node.is-selected {
+  border-style: solid;
+  box-shadow: 0 0 0 4px var(--selection-halo);
+}
+
+.container-node.is-locked {
+  cursor: default;
+}
+
+.container-lock {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* A selected cable is drawn thicker: it overrides the cable's own width, written inline. */
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke-width: calc(var(--cable-width) + 1.5px) !important;
+}
+
+/* Drawn under the selected cable, so it reads whatever the cable's colour or dash. */
+.cable-selection {
+  stroke: var(--selection-halo);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.react-flow__attribution {
+  font-size: 8px;
+  background: transparent;
+  opacity: 0.6;
+}
+
+.inspector-body > .section-label:first-child {
+  border: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.inspector h4 {
+  margin-top: 30px;
+  letter-spacing: normal;
+}
+
+.vm-row {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--line);
+  padding: 11px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  color: #7a6aab;
+}
+
+.vm-row > span {
+  flex: 1;
+}
+
+.vm-row strong {
+  font-size: 12px;
+  display: block;
+  color: var(--text);
+}
+
+.vm-row small {
+  color: var(--muted);
+  display: block;
+  margin-top: 4px;
+}
+
+.canvas-empty {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  width: 90%;
+}
+
+.canvas-empty h2 {
+  font:
+    650 22px "Inter Variable",
+    sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.canvas-empty p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+[data-theme="dark"] .device-node {
+  border-color: color-mix(in srgb, var(--text) 18%, transparent);
+}
+
+@media (min-width: 1600px) {
+  .library-item > span:nth-child(2) {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 980px) {
+  .inspector {
+    position: absolute;
+    right: 0;
+    top: 74px;
+    bottom: 0;
+    z-index: 6;
+    box-shadow: -8px 0 35px #203d5912;
+  }
+  .library-item {
+    gap: 7px;
+  }
+  .library-item > span:nth-child(2) {
+    font-size: 11px;
+  }
+  .library .panel-heading {
+    padding-left: 14px;
+  }
+}
+
+@media (max-width: 680px) {
+  .library>.panel-heading,
+.library .search,
+.library-section h3,
+.library-item>span:nth-child(2){
+    display: none;
+  }
+  .library-scroll {
+    padding: 0 6px;
+  }
+  .library-item {
+    padding: 4px;
+    justify-content: center;
+  }
+  .library-section {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+  .library-item > svg:last-child {
+    display: none;
+  }
+  .toolbar .tool-group:first-child {
+    display: none;
+  }
+  .react-flow__minimap {
+    display: none;
+  }
+}
+
+/* Keep controls legible at normal desktop scale. */
+
+.library-item > span:nth-child(2),
+.field > span,
+.field input,
+.field select,
+.field textarea,
+.tabs button,
+.full-button,
+.primary,
+.secondary,
+.panel-heading h2 {
+  font-size: 14px;
+}
+
+.library-section h3,
+.section-label,
+.search input,
+.project-tag,
+kbd,
+.text-button,
+.vm-row small {
+  font-size: 12px;
+}
+
+@media (max-width: 1200px) {
+  .library-item > span:nth-child(2) {
+    font-size: 13px;
+  }
+}
+
+/* Network drafting surface: restrained ink,
+equipment accents,
+precise metadata. */
+
+.library-item:hover {
+  box-shadow: inset 2px 0 #377e96;
+  background: var(--hover);
+}
+
+.device-node {
+  background: var(--node);
+  width: 240px;
+  height: 100px;
+  border: 1px solid #d3dfe8;
+  transition: box-shadow 0.15s;
+  border-radius: 7px;
+  border-color: #bdccd9;
+  box-shadow: 0 2px 5px #203e5110;
+  position: relative;
+}
+
+.device-node::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 0;
+  height: 2px;
+  background: var(--device-color);
+  border-radius: 0 0 2px 2px;
+  opacity: 0.85;
+}
+
+.device-node.is-selected {
+  border-color: #2b819f;
+  box-shadow:
+    0 0 0 3px #2b819f19,
+    0 3px 10px #1b476616;
+}
+
+.node-lock {
+  position: absolute;
+  right: 7px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  color: #587387;
+  background: var(--node);
+  padding: 2px;
+  z-index: 1;
+}
+
+.react-flow__node-device:has(.is-locked) {
+  cursor: default;
+}
+
+.canvas-feedback {
+  max-width: 90%;
+  width: max-content;
+  border: 1px solid #dfc695;
+  border-radius: 6px;
+  font-size: 12px;
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 9px 13px;
+  box-shadow: 0 3px 12px #233e5110;
+  pointer-events: none;
+  color: var(--feedback-text, #7a5a23);
+  background: var(--feedback-bg, #fff8e9);
+  border-color: var(--feedback-line, #dfc695);
+}
+
+.container-node {
+  width: 100%;
+  height: 100%;
+  border: 1px dashed;
+  position: relative;
+  border-radius: 9px;
+}
+
+.container-node > span {
+  position: absolute;
+  background: var(--bg);
+  padding: 4px 8px;
+  border-left: 2px solid currentColor;
+  left: 12px;
+  top: 12px;
+  letter-spacing: normal;
+  /* Zones can be as narrow as 128 units: a long name is shortened. */
+  max-width: calc(100% - 24px);
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--type-label);
+  font-weight: 600;
+  color: var(--zone-color);
+}
+
+[data-theme="dark"] .canvas-feedback {
+  background: #403820;
+  border-color: #6a5c33;
+  color: #ecd69e;
+  --feedback-text: #ecd69e;
+  --feedback-bg: #403820;
+  --feedback-line: #6a5c33;
+}
+
+@media (max-width: 680px) {
+  .canvas-feedback {
+    font-size: 11px;
+    max-width: 94%;
+  }
+}
+
+/* Keep the editor focused on its working area. */
+
+.canvas-panning .react-flow__pane,
+.canvas-panning .react-flow__node,
+.canvas-panning .react-flow__handle {
+  cursor: grab;
+}
+
+.canvas-panning .react-flow__pane.dragging {
+  cursor: grabbing;
+}
+
+/* Select tool: the hand belongs to the pan tool; devices keep the arrow, even while dragged. */
+
+.canvas:not(.canvas-panning) .react-flow__node.draggable,
+.canvas:not(.canvas-panning) .react-flow__node.draggable.dragging,
+.canvas:not(.canvas-panning) .react-flow__nodesselection-rect {
+  cursor: default;
+}
+
+.panel-heading h2,
+.selection-heading strong {
+  font-weight: 600;
+}
+
+.library-section h3,
+.section-label,
+.inspector h4 {
+  font-size: var(--type-label);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.library-item,
+.field input,
+.field select,
+.field textarea,
+.full-button,
+.primary,
+.secondary,
+.tabs button,
+.muted {
+  font-size: var(--type-body);
+}
+
+.library-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  border-radius: 10px;
+  margin: 2px 0;
+  min-height: 44px;
+  font-weight: 400;
+  border-bottom-color: transparent;
+}
+
+.selection-heading small,
+.project-tag,
+kbd {
+  font-size: var(--type-small);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Sites and external services keep the same routing footprint as equipment. */
+
+.site-member {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 9px 8px;
+  text-align: left;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.site-member:hover {
+  background: var(--hover);
+}
+
+.site-member small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.device-kind-cloud::before,
+.device-kind-site::before,
+.device-kind-saas::before {
+  display: none;
+}
+
+.device-kind-saas {
+  border: 2px dashed #8055ad;
+  border-radius: 12px;
+}
+
+/* Equipment browser: compact rows with clear network roles. */
+
+.library-category span {
+  flex: 1;
+}
+
+.library-category small {
+  font-weight: 400;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+
+.library-category .folded {
+  transform: rotate(-90deg);
+}
+
+.library .library-item:hover {
+  box-shadow: none;
+  background: transparent;
+}
+
+.library-label strong {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.library-label small {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+@media (max-width: 680px) {
+  .library .library-section h3 {
+    display: block;
+  }
+}
+
+.zoom-control label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.zoom-control input {
+  font-variant-numeric: tabular-nums;
+  padding: 2px;
+  border: none;
+  text-align: right;
+  background: transparent;
+  width: 42px;
+  font-size: 13px;
+  appearance: textfield;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.library .panel-heading,
+.inspector > .panel-heading {
+  padding: 12px 16px;
+}
+
+.selection-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.inspector-footer {
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 12px 16px;
+}
+
+/* Workspace UI. Layout and presentation only; diagram geometry remains in domain/. */
+
+.inspector-readonly-fields{
+  display: contents;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.inspector-readonly-fields:disabled{ opacity: 1; }
+
+.editor-layout{
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  background: var(--bg);
+}
+
+.library,
+.space-sidebar{
+  overflow: hidden;
+}
+
+.library[hidden],
+.space-sidebar[hidden]{
+  display: none;
+}
+
+.library-category{
+  display: flex;
+  color: var(--text);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  min-height: 32px;
+  padding: 5px 7px;
+}
+
+.library-category:hover{
+  background: var(--hover);
+}
+
+.library-category > svg{
+  order: 2;
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.library-category > span:not(.sr-only){
+  flex: 1;
+}
+
+.library-row{
+  display: flex;
+  align-items: center;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.library-row:last-child{
+  border-bottom: 0;
+}
+
+.library-row:hover,
+.library-row.current{
+  background: var(--hover);
+  border-color: var(--line);
+}
+
+.library .library-glyph{
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  background: color-mix(in srgb, var(--symbol-color) 13%, var(--surface));
+  color: var(--symbol-color);
+  border: 0;
+  border-radius: 50%;
+}
+
+.library .library-glyph .network-symbol{
+  width: 100%;
+  height: 100%;
+}
+
+.library .library-brand{
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library .library-label{
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.library .library-label strong{
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.library-add{
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  flex-shrink: 0;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  margin-right: 3px;
+  background: var(--hover);
+  color: var(--muted);
+  border: 0;
+}
+
+.library-add:hover{
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.network-symbol{
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--symbol-color);
+  background-color: var(--symbol-tint);
+  border-radius: 50%;
+}
+
+.network-symbol > svg{
+  color: var(--symbol-color);
+  stroke: var(--symbol-color);
+}
+
+.toolbar{
+  max-width: calc(100% - 24px);
+  gap: 3px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  width: max-content;
+  /* Too long for the canvas (library open, small screen): a second row rather than cut tools. */
+  flex-wrap: wrap;
+  justify-content: center;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: 0 2px 6px #182d4610;
+  bottom: 92px;
+}
+
+.toolbar .icon-button,
+.tool-menu > summary{
+  width: 33px;
+  height: 34px;
+  border-radius: 4px;
+}
+
+.tool-divider{
+  width: 1px;
+  background: var(--line);
+  height: 22px;
+  margin: 0 4px;
+}
+
+.tool-menu{
+  position: relative;
+}
+
+.tool-menu > summary{
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--muted);
+  list-style: none;
+}
+
+.tool-menu > summary::-webkit-details-marker{
+  display: none;
+}
+
+.tool-menu[open] > summary,
+.tool-menu > summary:hover{
+  color: var(--accent);
+  background: var(--hover);
+}
+
+.tool-menu-content{
+  position: absolute;
+  bottom: 46px;
+  right: -12px;
+  width: 245px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  box-shadow: 0 6px 25px #172e4414;
+}
+
+.tool-menu-content > button{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  font-size: 13px;
+  text-align: left;
+  border-radius: 4px;
+}
+
+.tool-menu-content > button:hover:not(:disabled){
+  background: var(--hover);
+}
+
+.tool-check{
+  margin-left: auto;
+  color: var(--accent);
+}
+
+/* The zoom, a group of the diagram's toolbar (beside "Fit to view"). */
+.zoom-control{
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.zoom-control button{
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+}
+
+.zoom-control button:hover{
+  background: var(--hover);
+}
+
+.zoom-control input::-webkit-inner-spin-button{
+  appearance: none;
+}
+
+/* Kinds of link on the diagram (menu Affichage), in the corner free of the toolbar, the zoom and the minimap. */
+.react-flow__panel.diagram-legend{
+  margin: 0;
+  left: 12px;
+  top: 12px;
+  max-width: 300px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.diagram-legend strong{ display: block; margin-bottom: 4px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+
+.diagram-legend ul{ display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+
+.diagram-legend li{ display: flex; align-items: center; gap: 8px; }
+
+.diagram-legend svg{ flex: none; }
+
+.diagram-legend ul + strong{ margin-top: 8px; }
+
+.react-flow__minimap{
+  margin: 0;
+  overflow: hidden;
+  top: 10px;
+  border: 1px solid var(--minimap-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #17283a14;
+  opacity: 0.94;
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.react-flow__minimap:hover{
+  opacity: 1;
+}
+
+.react-flow__minimap svg{ display: block; }
+
+/* Visible area: crisp bright-blue frame with a light translucent blue fill (the svg background
+   tints everything, the mask brings the area outside the view back to the panel colour). */
+
+.react-flow__minimap .react-flow__minimap-svg{ background: color-mix(in srgb, var(--minimap-frame) 16%, var(--surface)); }
+
+.react-flow__minimap .react-flow__minimap-mask{ fill: var(--minimap-mask); stroke: var(--minimap-frame); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+
+.canvas-empty .empty-symbol{
+  display: none;
+}
+
+/* The welcome text lets clicks through to the canvas; only its import button takes them. */
+
+.canvas-empty-actions{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 13px;
+  pointer-events: auto;
+}
+
+.canvas-empty-actions button{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Internet and sites: a drawn outline instead of the card frame. */
+
+.node-silhouette{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Same outline as the other cards: colour, width, hover and selection. */
+
+.node-outline{
+  fill: var(--surface);
+  stroke: color-mix(in srgb, var(--line) 88%, var(--text));
+  stroke-width: 1;
+}
+
+:is(.device-kind-cloud, .device-kind-site):hover .node-outline{
+  stroke: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+
+:is(.device-kind-cloud, .device-kind-site).is-selected .node-outline{
+  stroke: var(--accent);
+}
+
+.node-halo{
+  fill: none;
+  stroke: transparent;
+  stroke-width: 9;
+  stroke-linejoin: round;
+}
+
+/* The same light ring as a selected card, following the shape. */
+:is(.device-kind-cloud, .device-kind-site).is-selected .node-halo{
+  stroke: var(--selection-halo);
+}
+
+.internet-content{
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 14% 18% 6%;
+  text-align: center;
+  min-width: 0;
+}
+
+.site-content{
+  /* The pictogram at the top, the text centred below it. */
+  position: absolute;
+  inset: 6% 5% 3%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  text-align: center;
+  min-width: 0;
+  container-type: size;
+}
+
+.site-picture{ margin-bottom: auto; }
+
+.site-content .diagram-name,
+.site-summary{
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The address has its own lines: two at most, the whole of it stays in the tooltip. */
+.site-address{
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.site-summary{ margin-bottom: auto; color: var(--muted); font-size: 11px; line-height: 1.3; }
+
+/* Same size as the globe of Internet; a logo keeps the corners of a card's logo. */
+.site-symbol, .site-logo{ width: 30px; height: 30px; flex: none; }
+
+.site-logo{ border-radius: 22%; object-fit: contain; }
+
+/* Sites of older projects keep their low size: the text takes the place of the pictogram. */
+@container (max-height: 90px){
+  .site-picture{ display: none; }
+  .site-content .diagram-name{ margin-top: auto; }
+  .site-address{ -webkit-line-clamp: 1; }
+  .site-summary{ margin-bottom: 0; }
+}
+
+.internet-content .diagram-name{ max-width: 100%; }
+
+.internet-globe{ width: 34px; height: 34px; flex: none; }
+
+.node-picture{ position: relative; display: grid; flex: none; }
+
+.diagram-equipment{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+/* Card rows, with the heights of CARD_ROWS (domain/racks.ts), each in a fixed place: the header
+   at the top, the IP / VLAN line on the bottom row (IP on the left, VLAN on the right, even
+   alone) and the services on the row just above it. The spare space lies between them. */
+
+/* 72px on a default 256 × 128 card, so header, services and IP / VLAN fill its four squares;
+   down to 60px (CARD_ROWS.header) on a former 88-high card, which keeps its size. */
+
+.equipment-card-header{
+  display: flex;
+  align-items: center;
+  flex: 0 1 72px;
+  min-height: 60px;
+  gap: 11px;
+  padding: 8px 10px;
+}
+
+.equipment-card-symbol{
+  display: grid;
+  align-self: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  border-radius: 50%;
+  position: relative;
+}
+
+.equipment-card-symbol > .network-symbol{
+  width: 100%;
+  height: 100%;
+}
+
+.equipment-brand-logo{
+  width: 24px;
+  height: 24px;
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  object-fit: contain;
+  border-radius: 22%;
+}
+
+/* Model of a two-square card (no bottom line): right of the type, on the header's second line. */
+
+.equipment-card-subline{
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 2px;
+  line-height: 18px;
+}
+
+/* The type is kept whole; the model, flush right, is shortened if both do not fit. */
+
+.equipment-card-subline .equipment-card-subtitle{ flex: 0 0 auto; max-width: 100%; margin-top: 0; }
+
+.equipment-card-corner-model{
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 65%;
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 12px;
+  /* A little lower, clear of the brand logo above it. */
+  position: relative;
+  top: 5px;
+}
+
+/* Always two lines tall (name 22px + 2px + type 18px): the name sits at the same place on every
+   card, even when the type line is hidden because the name already states it. */
+
+.equipment-card-identity{
+  min-width: 0;
+  flex: 1;
+  min-height: 42px;
+}
+
+.diagram-name{
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 22px;
+}
+
+.equipment-card-subtitle{
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.equipment-card-info{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  /* Exactly 22px, filled or empty, so the services above never move. */
+  flex: 0 0 22px;
+  /* IP against the left edge, VLAN against the right one, both 10px in. */
+  padding: 2px 10px;
+  border-top: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.vm-collapse-toggle{
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.vm-collapse-toggle:hover{
+  color: var(--accent);
+  background: var(--hover);
+}
+
+.vm-child{
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 7px;
+  border: 1px solid color-mix(in srgb, #7559c5 24%, var(--line));
+  border-radius: 6px;
+  background: color-mix(in srgb, #7559c5 5%, var(--surface));
+  color: #7559c5;
+  box-shadow: 0 1px 3px #182d4608;
+}
+
+.vm-child-copy{
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  line-height: 15px;
+  overflow: hidden;
+}
+
+.vm-child-copy strong,
+.vm-child-copy small{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vm-child-copy strong{
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vm-child-copy small{
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.diagram-detail,
+.equipment-card-metric{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* An address stays whole: the VLANs or the model on the right give way. A long description is
+   still cut at the card's width. */
+.diagram-detail{
+  flex: none;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.equipment-card-metric{
+  flex: 0 1 auto;
+  margin-left: auto;
+}
+
+.inspector{
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex-shrink: 0;
+  width: 320px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+  border-color: transparent;
+  box-shadow: var(--panel-shadow);
+}
+
+.inspector > .panel-heading{
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+  height: 54px;
+  padding: 12px 18px;
+}
+
+.selection-heading{
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+  min-height: 74px;
+  padding: 15px 18px;
+}
+
+.selection-heading strong{
+  display: block;
+  max-width: 186px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+}
+
+.selection-heading small{
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.selection-icon{
+  width: 38px;
+  height: 38px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+}
+
+.inspector-body{
+  overflow: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  padding: 16px;
+}
+
+.field > span,
+.field > label,
+.section-label{
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 450;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+@media (max-width: 1250px) {
+  .inspector{
+    width: 290px;
+  }
+  .toolbar{
+    gap: 1px;
+    padding: 5px;
+  }
+  .tool-divider{
+    margin: 0 2px;
+  }
+}
+
+@media (max-width: 900px) {
+  .editor-layout{
+    padding: 12px;
+  }
+  .inspector{
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    right: 12px;
+    z-index: 8;
+    width: 300px;
+    box-shadow: 0 4px 20px #15283e18;
+  }
+  .react-flow__minimap{
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .library{
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    width: min(330px, calc(100% - 12px));
+    z-index: 7;
+    box-shadow: 0 4px 20px #15283e18;
+  }
+  .library .library-label,
+.library .library-item > span:nth-child(2){
+    display: flex;
+  }
+  .library .panel-heading,
+.library .search{
+    display: flex;
+  }
+
+  .toolbar{
+    max-width: calc(100% - 8px);
+  }
+  .toolbar .icon-button,
+.tool-menu > summary{
+    width: 27px;
+  }
+  .tool-divider{
+    margin: 0 1px;
+  }
+  .inspector{
+    top: 6px;
+    bottom: 6px;
+    right: 6px;
+    max-width: calc(100% - 12px);
+  }
+}
+
+/* Keep navigation controls apart when the inspector narrows the canvas. */
+
+.network-device .react-flow__handle{
+  z-index: 2;
+  opacity: 0;
+}
+
+.network-device:hover .react-flow__handle,
+.network-device.is-selected .react-flow__handle,
+.react-flow:has(.react-flow__connection) .network-device .react-flow__handle{
+  opacity: 1;
+}
+
+@media (max-width: 680px) {
+  .toolbar{
+    bottom: 92px;
+  }
+}
+
+.equipment-display-settings{ margin-top: 2px; }
+
+.inspector-body .equipment-position-switch{ margin-top: 4px; padding: 10px 0; border-top: 1px solid var(--line); }
+
+.equipment-display-settings > summary{ color: var(--muted); font-size: 13px; }
+
+.equipment-display-settings[open] > summary{ margin-bottom: 4px; }
+
+.admin-url-row{ display: flex; align-items: center; gap: 6px; }
+
+.admin-url-row input{ flex: 1; }
+
+.admin-url-open{ flex: 0 0 auto; width: 34px; height: 34px; color: var(--accent); }
+
+.equipment-position-switch{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.equipment-switch-track{
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 34px;
+  height: 20px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--muted);
+}
+
+.equipment-switch-track > span{
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 120ms ease;
+}
+
+.equipment-position-switch[aria-checked="true"] .equipment-switch-track{
+  background: var(--accent);
+}
+
+.equipment-position-switch[aria-checked="true"] .equipment-switch-track > span{
+  transform: translateX(14px);
+}
+
+.equipment-position-switch:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.equipment-display-dimensions{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.equipment-display-dimensions .field{
+  min-width: 0;
+}
+
+.equipment-display-settings > .section-label{
+  border-top: 0;
+  margin-top: 8px;
+}
+
+/* The logo only sits beside the name line: the second line (type, model) runs to the right edge. */
+
+.diagram-equipment.has-brand-logo .diagram-name{
+  padding-right: 30px;
+}
+
+/* Lock of a card: a small badge on the bottom-right corner of the pictogram. */
+
+.network-device:not(.device-kind-hypervisor) .equipment-card-header{
+  margin-bottom: auto;
+}
+
+.device-kind-hypervisor .equipment-card-header{
+  flex: 0 0 76px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.hypervisor-content{
+  flex: 1;
+  min-height: 0;
+  background: color-mix(in srgb, var(--accent) 3%, var(--surface));
+  color: var(--muted);
+  font-size: 11px;
+  padding: 4px 12px;
+}
+
+.hypervisor-tools{
+  position: absolute;
+  bottom: 3px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.hypervisor-tools button{
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 2px;
+  color: var(--text);
+  background: var(--surface);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.hypervisor-tools button:disabled{ opacity: .35; cursor: default; }
+
+.hypervisor-tools button:hover:not(:disabled){ background: var(--hover); }
+
+.vm-child > .network-symbol{ width: 24px; height: 24px; flex: 0 0 24px; }
+
+.vm-child:has(.equipment-brand-logo){ padding-right: 34px; }
+
+.vm-child .equipment-brand-logo{ width: 16px; height: 16px; top: 7px; right: 8px; }
+
+/* Shared finishing layer for the four workspaces. Keep controls and panels on
+   the same spacing scale while leaving each editor's tools and behavior intact. */
+
+.editor-layout,
+.special-workspace{
+  gap: 12px;
+  padding: 12px;
+}
+
+.library .library-scroll{ padding: 0 10px 12px; }
+
+.library .library-section h3{ margin: 10px 0 4px; }
+
+.library .library-item{
+  cursor: default;
+  width: auto;
+  border: 0;
+  border-radius: 5px;
+  flex: 1;
+  min-width: 0;
+  margin: 0; min-height: 44px; gap: 9px; padding: 5px 7px; }
+
+/* Dragged onto the diagram to add it (the + button adds with a click). */
+.library .library-item.is-draggable{ cursor: grab; }
+
+.device-icon{
+  display: grid;
+  color: var(--accent);
+  place-items: center;
+  background: transparent;
+  border-radius: 0;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+}
+
+.primary,
+.secondary{
+  white-space: nowrap;
+  box-shadow: none;
+  min-height: var(--workspace-control-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1;
+}
+
+@media (max-width: 1000px) {
+  .editor-layout,
+.special-workspace{ gap: 9px; padding: 9px; }
+}
+
+@media (max-width: 680px) {
+  .editor-layout,
+.special-workspace{ padding: 7px; gap: 8px; }
+}
+
+[data-theme="dark"] .network-symbol{
+  background-color: color-mix(in srgb, var(--symbol-color) 24%, var(--surface));
+}
+
+/* On dark discs the stroke is lifted towards white, so every pictogram stays readable. */
+
+[data-theme="dark"] .network-symbol > svg{
+  color: color-mix(in srgb, var(--symbol-color) 62%, #fff);
+  stroke: color-mix(in srgb, var(--symbol-color) 62%, #fff);
+}
+
+.canvas{
+  position: relative;
+  flex: 1;
+  min-height: 0; background: var(--bg); }
+
+[data-theme="dark"] .canvas{ background: var(--bg); }
+
+/* Two classes, like the React Flow panel rules they replace. */
+.react-flow__panel.react-flow__minimap{
+  bottom: 19px;
+  right: 4px;
+}
+
+[data-theme="dark"] .react-flow__minimap{ background: var(--surface); }
+
+[data-theme="dark"] .react-flow__edge-textbg{ fill: var(--edge-label-bg); }
+
+/* Custom cable colours are lifted on the dark canvas; default ones already have dark-mode tokens. */
+
+[data-theme="dark"] .react-flow__edge:not(.cable-default) .react-flow__edge-path{ filter: brightness(1.3) saturate(1.12); }
+
+[data-theme="dark"] :is(.device-kind-cloud, .device-kind-site):not(.is-selected) .node-outline{
+  stroke: var(--topology-node-border);
+}
+
+[data-theme="dark"] :is(.device-kind-cloud, .device-kind-site):hover .node-outline{
+  stroke: var(--accent);
+}
+
+/* Logo picker and logo library: tight thumbnail grids sized for dozens of logos; names are tooltips. */
+
+.logo-picker-search{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  margin-bottom: 6px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--input);
+  color: var(--muted);
+}
+
+.logo-picker-search input,
+.logo-picker-search input:focus{
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+}
+
+.logo-picker-search:focus-within{ border-color: var(--accent); }
+
+.logo-picker{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(32px, 1fr));
+  gap: 4px;
+  max-height: 184px;
+  padding: 4px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.logo-option{
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--input);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.logo-option img{ width: 100%; height: 100%; object-fit: contain; border-radius: 22%; }
+
+.logo-option:hover{ border-color: var(--line); }
+
+.logo-option[aria-checked="true"]{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.logo-option:focus-visible{ outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.logo-option:disabled{ cursor: default; opacity: 0.5; }
+
+.logo-picker-empty{ grid-column: 1 / -1; margin: 6px; color: var(--muted); font-size: 12px; }
+
+/* The device's logo in its panel: its thumbnail, its name, and the button opening the choice. */
+.logo-field{ position: relative; }
+
+.logo-field-row{ display: flex; align-items: center; gap: 8px; }
+
+.logo-field-thumb{ display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 3px; border: 1px solid var(--line); border-radius: 7px; background: var(--input); color: var(--muted); }
+
+.logo-field-thumb img{ width: 100%; height: 100%; object-fit: contain; border-radius: 22%; }
+
+.logo-field-name{ flex: 1; min-width: 0; overflow: hidden; color: var(--text); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+
+.logo-field-row button{ flex: none; }
+
+.logo-import-error{ margin: 0; color: var(--danger); font-size: 11.5px; }
+
+/* Diagram filters: popover in the canvas toolbar, a reset chip, and VLAN highlight/dim classes on nodes and edges. */
+
+.tool-menu.has-active > summary{ position: relative; color: var(--accent); }
+
+.tool-menu.has-active > summary::after{
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Fixed-size panel: the type list floats over it instead of growing it. */
+
+.filters-tool .tool-menu-content{ width: 280px; overflow: visible; }
+
+.filters-menu{ display: flex; flex-direction: column; gap: 12px; padding: 4px; }
+
+.filters-section{ display: flex; flex-direction: column; gap: 6px; }
+
+.filters-section + .filters-section{ padding-top: 10px; border-top: 1px solid var(--line); }
+
+.filters-section-head{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.filters-section h3{ margin: 0; padding: 0 2px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+
+.filters-section-head .text-button{ padding: 0 2px; color: var(--accent); font-size: 12px; }
+
+.filters-section-head .text-button:disabled{ color: var(--muted); }
+
+/* Type picker: a summary button opening a floating, scrollable checklist. */
+
+.type-picker{ position: relative; }
+
+.type-picker-button{ display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 32px; padding: 0 8px 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--input); color: var(--text); font-size: 13px; }
+
+.type-picker-button:hover,
+.type-picker-button[aria-expanded="true"]{ border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+
+.type-picker-button svg{ color: var(--muted); transition: transform .14s ease; }
+
+.type-picker-button[aria-expanded="true"] svg{ transform: rotate(180deg); }
+
+/* The panel sits just above the bottom toolbar, so the list opens upwards. */
+
+.type-picker-list{ position: absolute; z-index: 5; bottom: calc(100% + 4px); left: 0; right: 0; max-height: min(216px, 40vh); overflow-y: auto; padding: 4px; border: 1px solid var(--line); border-radius: 7px; background: var(--node); box-shadow: 0 10px 28px #17283a2e; }
+
+.type-picker-option{ display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 2px 6px; border-radius: 5px; color: var(--text); font-size: 13px; cursor: pointer; }
+
+.type-picker-option:hover{ background: var(--hover); }
+
+.type-picker-option input{ margin: 0; accent-color: var(--accent); }
+
+.type-picker-option .filter-symbol.network-symbol{ width: 22px; height: 22px; flex: 0 0 22px; }
+
+.type-picker-name{ flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.type-picker-option small{ min-width: 20px; padding: 0 5px; border-radius: 999px; background: var(--hover); color: var(--muted); font-size: 11px; font-weight: 600; text-align: center; }
+
+.filter-option{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.filter-option:hover{ background: var(--hover); }
+
+.filter-option input{ margin: 0; accent-color: var(--accent); }
+
+.filter-vlan{ display: flex; align-items: center; gap: 4px; }
+
+/* Narrow select sized to its options, the reset button right beside it. */
+
+.filter-vlan select{ flex: 0 0 auto; width: auto; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--input); color: var(--text); font: inherit; font-size: 13px; }
+
+.filter-vlan .icon-button{ width: 30px; height: 30px; }
+
+.filters-reset{ min-height: 32px; }
+
+/* "More" menu: small section titles between groups of actions. */
+
+.tool-menu-label{ margin: 6px 10px 2px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+
+.tool-menu-label:first-child{ margin-top: 2px; }
+
+.more-tool .tool-menu-content > button{ min-height: 36px; padding: 6px 10px; }
+
+.filters-chip{
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 4px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.filters-chip button{
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.react-flow__node.filter-dimmed,
+.react-flow__edge.filter-dimmed{ opacity: 0.22; transition: opacity 0.15s ease; }
+
+/* Quick search palette (Ctrl/⌘ K). */
+
+.quick-search-scrim{
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12vh 16px 16px;
+  background: var(--modal-scrim);
+}
+
+.quick-search{
+  width: min(560px, 100%);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 18px 50px #0f1c2a40;
+}
+
+.quick-search-field{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.quick-search .quick-search-field input,
+.quick-search .quick-search-field input:focus{
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.quick-search-field kbd{
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+}
+
+.quick-search ul{ max-height: min(50vh, 420px); margin: 0; padding: 6px; overflow-y: auto; list-style: none; }
+
+.quick-search li[role="option"]{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.quick-search li[aria-selected="true"]{ background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+
+.quick-search .quick-search-symbol.network-symbol{ width: 30px; height: 30px; flex: 0 0 30px; }
+
+.quick-search-copy{ display: flex; min-width: 0; flex-direction: column; }
+
+.quick-search-copy strong{ overflow: hidden; color: var(--text); font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+
+.quick-search-copy small{ color: var(--muted); font-size: 12px; }
+
+.quick-search-empty{ padding: 14px 8px; color: var(--muted); font-size: 13px; text-align: center; }
+
+.quick-search-hint{ margin: 0; padding: 8px 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+
+.mini-switch{
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.mini-switch-track{
+  display: inline-flex;
+  align-items: center;
+  width: 26px;
+  height: 15px;
+  padding: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 55%, var(--line));
+  transition: background 120ms ease;
+}
+
+.mini-switch-track > span{
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 120ms ease;
+}
+
+.mini-switch[aria-checked="true"] .mini-switch-track{ background: var(--accent); }
+
+.mini-switch[aria-checked="true"] .mini-switch-track > span{ transform: translateX(11px); }
+
+.mini-switch:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.title-block:disabled .mini-switch{ cursor: default; opacity: 0.6; }
+
+.title-block-body > .mini-switch{ grid-column: 1 / -1; justify-self: start; font-weight: 450; color: var(--muted); }
+
+/* Cable type menu shown when the second port of a patch cord is clicked. */
+
+.cable-choice{
+  position: fixed;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  min-width: 170px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 10px 28px #0f1c2a33;
+}
+
+.cable-choice-title{ padding: 5px 8px 4px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+
+.cable-choice button{
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cable-choice button:hover,
+.cable-choice button:focus-visible{ background: var(--hover); outline: 0; }
+
+.cable-choice button i{ width: 18px; height: 4px; border-radius: 2px; }
+
+.legend-port{ width: 14px; height: 11px; border-radius: 3px; border: 1px solid var(--port-free-edge); background: var(--port-free-bg); }
+
+.legend-port.connected{ border-color: var(--port-on-edge); background: var(--port-on-bg); box-shadow: var(--port-on-glow); }
+
+.legend-cable{ width: 18px; height: 2.5px; border-radius: 2px; background: #27f53c; box-shadow: 0 0 0 1px #0b3d14; }
+
+.legend-cable.is-dashed{ height: 0; border-top: 3px dashed #27f53c; background: none; box-shadow: none; }
+
+[data-theme="dark"] :is(.language-menu-item, .cable-choice button):hover{ background: var(--hover); }
+
+[data-theme="dark"] .react-flow__attribution{ background: transparent; }
+
+[data-theme="dark"] .react-flow__attribution a{ color: var(--text); }
+
+/* Zone names keep their colour, lifted towards white so they read on the dark canvas. */
+
+[data-theme="dark"] .container-node > span{ color: color-mix(in srgb, var(--zone-color) 45%, #fff); }
+
+.export-backup{ display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 34px; }
+
+/* Notes with a live character counter. */
+
+.notes-field{ position: relative; }
+
+/* A device with no note: one line to open the field, which takes no room until then. */
+.notes-add{ display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 12px; padding: 4px 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+
+.notes-add:hover:not(:disabled){ text-decoration: underline; }
+
+.notes-add:disabled{ color: var(--muted); cursor: default; }
+
+.notes-field textarea{ resize: vertical; min-height: 72px; }
+
+.notes-counter{ position: absolute; right: 8px; bottom: 6px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; pointer-events: none; }
+
+.notes-counter.is-near{ color: var(--warning); font-weight: 600; }
+
+.notes-counter.is-full{ color: var(--danger); font-weight: 600; }
+
+/* Cable panel: appearance on one row (colour, width, line style). */
+
+.cable-appearance{ margin: 4px 0 0; padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); }
+
+.cable-appearance legend{ float: left; width: 100%; margin-bottom: 6px; padding: 0; color: var(--muted); font-size: 13px; }
+
+.cable-appearance-row{ clear: both; display: flex; align-items: center; gap: 8px; }
+
+.cable-color{ flex: 0 0 34px; width: 34px; height: 34px; padding: 3px; border: 1px solid var(--line); border-radius: 6px; background: var(--input); cursor: pointer; }
+
+.cable-width{ flex: 0 0 auto; width: 72px; height: 34px; padding: 0 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--input); color: var(--text); font: inherit; font-size: 13px; }
+
+.cable-style{ display: flex; flex: 1; min-width: 0; padding: 2px; border: 1px solid var(--line); border-radius: 7px; background: var(--input); }
+
+.cable-style button{ flex: 1; height: 28px; display: grid; place-items: center; border-radius: 5px; color: var(--muted); }
+
+.cable-style button:hover{ color: var(--text); }
+
+.cable-style button[aria-pressed="true"]{ background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--accent); }
+
+.cable-style svg line{ stroke: currentColor; }
+
+/* Ends of the selected cable: drag one onto another connection point to move it. */
+
+.cable-move-hint{ margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+.react-flow__edge.selected .react-flow__edgeupdater{ r: 7px; fill: var(--accent); stroke: var(--surface); stroke-width: 2.5px; cursor: grab; transition: r .12s ease; }
+
+.react-flow__edge.selected .react-flow__edgeupdater:hover{ r: 9px; }
+
+/* While an end is moved: the old route fades, the line in progress is the accent colour, the
+   device under the pointer is outlined and its connection point ringed in green. */
+
+/* !important: React Flow writes the cable's own dash as an inline style. */
+.cable-reconnecting .react-flow__edge-path{ opacity: .35; stroke-dasharray: 5 5 !important; }
+
+.react-flow__connection-path{ stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 6 4; pointer-events: none; }
+
+.react-flow__edge .react-flow__edgeupdater{ pointer-events: all; }
+
+.cable-waypoint{ fill: var(--surface); stroke: var(--accent); stroke-width: 2; cursor: grab; pointer-events: all; }
+
+.cable-warning{ margin: -4px 0 12px; color: #c2410c; font-size: 13px; font-weight: 600; }
+
+.cable-reconnecting .react-flow__edgeupdater{ cursor: grabbing; pointer-events: none; }
+
+.react-flow:has(.cable-reconnecting) .network-device .react-flow__handle{ opacity: 1; }
+
+.react-flow__node.reconnect-target .device-node{ outline: 2px solid #23a26d; outline-offset: 3px; }
+
+.network-device .react-flow__handle.connectingto{ box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent); }
+
+.network-device .react-flow__handle.connectingto.valid{ background: #23a26d; box-shadow: 0 0 0 5px color-mix(in srgb, #23a26d 35%, transparent); }
+
+/* Logo picker groups ("My logos", bundled) and delete buttons on imported logos. */
+
+.logo-picker-group{ grid-column: 1 / -1; margin: 4px 2px 0; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+
+.logo-picker-group:first-of-type{ margin-top: 2px; }
+
+.logo-option-wrap{ position: relative; display: grid; }
+
+/* Small and off the tile corner, so choosing a logo does not hit it. */
+
+.logo-option-delete{ position: absolute; top: -4px; right: -4px; z-index: 1; display: grid; place-items: center; width: 13px; height: 13px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--muted); opacity: .8; transition: opacity .12s ease; }
+
+/* Always shown, so a logo can be found and deleted (deleting asks for confirmation). */
+
+.logo-option-wrap:hover .logo-option-delete,
+.logo-option-delete:focus-visible{ opacity: 1; }
+
+.logo-option-delete:hover{ border-color: var(--danger); color: var(--danger); }
+
+.logo-delete-confirm{ display: flex; flex-direction: column; gap: 8px; margin-top: 6px; padding: 9px 10px; border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--line)); border-radius: 7px; background: color-mix(in srgb, var(--danger) 8%, var(--surface)); color: var(--text); font-size: 12.5px; }
+
+.logo-delete-confirm > div{ display: flex; justify-content: flex-end; gap: 6px; }
+
+.logo-delete-confirm button{ min-height: 30px; padding: 0 12px; }
+
+.logo-delete-yes{ border: 0; border-radius: 6px; background: #c13b3b; color: #fff; font-weight: 600; }
+
+.logo-delete-yes:hover{ background: #a83030; }
+
+/* Library footer: one clear "Import a logo" button that is also a file drop zone. */
+
+.logo-import-zone{ padding: 2px; border: 1.5px dashed transparent; border-radius: 9px; transition: border-color .12s ease, background-color .12s ease; }
+
+.logo-import-zone.is-over{ border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+
+.logo-import-cta{ display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; font-size: 12.5px; font-weight: 600; background: var(--input); color: var(--text); font-size: 13px; font-weight: 600; }
+
+.logo-import-cta svg{ color: var(--accent); }
+
+.logo-import-cta:hover:not(:disabled){ border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); color: var(--accent); }
+
+/* Services and applications: badges at the bottom of a card (one row, "+N" for the rest). */
+
+.equipment-services{
+  display: flex;
+  flex: 0 0 28px;
+  flex-wrap: nowrap;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 10px 8px;
+  list-style: none;
+  overflow: hidden;
+}
+
+.equipment-services li{
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  min-width: 0;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.equipment-services li span{ overflow: hidden; text-overflow: ellipsis; }
+
+.equipment-services img{ width: 13px; height: 13px; flex: none; object-fit: contain; border-radius: 22%; }
+
+
+/* Services editor in the properties panel. */
+
+.device-services ul{ display: flex; flex-direction: column; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+
+.device-services li{ position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr) 28px; align-items: center; gap: 6px; }
+
+/* The service's logo, or a dot without one: a click opens the logo choice under the line. */
+.device-service-logo{ display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: none; cursor: pointer; }
+
+.device-service-logo:hover,
+.device-service-logo[aria-expanded="true"]{ border-color: var(--line); background: var(--hover); }
+
+/* The logo choice, for a device or a service: a window floating over the panel under what it changes. */
+.logo-choice{ position: absolute; top: calc(100% + 4px); left: 0; z-index: 20; width: min(300px, 100%); display: grid; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 8px 24px #0f1f3329; }
+
+.logo-choice-head{ display: flex; align-items: center; gap: 6px; }
+
+.logo-choice-head .logo-picker-search{ flex: 1; min-width: 0; margin-bottom: 0; }
+
+.device-services li img{ width: 18px; height: 18px; object-fit: contain; border-radius: 22%; }
+
+.device-service-dot{ width: 8px; height: 8px; justify-self: center; border-radius: 50%; background: var(--muted); opacity: .5; }
+
+.device-services li input{ min-width: 0; }
+
+.device-service-add{ display: flex; gap: 6px; }
+
+.device-service-add input{ flex: 1; min-width: 0; }
+
+.device-service-add button{ display: inline-flex; align-items: center; gap: 4px; flex: none; }
+
+/* Interfaces of a firewall or router in the properties panel. */
+
+.device-interfaces ul{ display: flex; flex-direction: column; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+
+.device-interfaces li{ display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); }
+
+.device-interface-head{ display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: center; gap: 8px; }
+
+.device-interface-head input{ min-width: 0; font-weight: 600; }
+
+.device-interface-primary{ display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+
+.device-interface-address{ display: grid; grid-template-columns: minmax(0, 1fr) 72px; gap: 6px; }
+
+.device-interface-address input{ min-width: 0; }
+
+.device-interface-add{ display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; }
+
+[data-redacted] :is(.diagram-detail, .vm-child-copy small, .card-admin, .cable-end, .cable-subnet){ visibility: hidden; }
+
+.toolbar-layer{ margin-right: 4px; }
+
+.toolbar-site{ max-width: 150px; height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 13px; }
+
+/* Status and lifecycle on the card: chips on its top edge, a dashed frame for what does not exist yet. */
+.card-flags{ position: absolute; top: -10px; right: 10px; z-index: 3; display: flex; gap: 4px; pointer-events: auto; }
+
+/* A box's mode (NAT, Bridge), on the same edge, starting at the middle of the pictogram (33px from the outer edge, 32px inside the 1px border). */
+.card-flags.card-flags-left{ right: auto; left: 32px; }
+
+.card-flag{ display: inline-flex; align-items: center; padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 10.5px; font-weight: 600; line-height: 1.5; }
+
+.device-node.network-device.status-planned:not(.rack-mounted){ border-style: dashed; }
+
+.device-node.network-device.status-retiring:not(.rack-mounted) .diagram-name{ text-decoration: line-through; }
+
+/* Domain expiry on the card: orange within 30 days, red once passed. */
+
+.diagram-detail.expiry-soon{ color: #c2410c; font-weight: 600; }
+
+.diagram-detail.expiry-expired{ color: var(--danger); font-weight: 600; }
+
+.app.is-presenting .react-flow__node{ cursor: pointer; }
+
+/* Device cards. `:not(.rack-mounted)` matches every card: no element has that class any more, but
+   it is part of the weight of these selectors, which the rules around them depend on. Removing it
+   means checking the cascade again. */
+.device-node:not(.rack-frame):not(.rack-mounted){
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.device-node.network-device:not(.rack-mounted){
+  border: 1px solid color-mix(in srgb, var(--line) 88%, var(--text));
+  background: var(--surface);
+  border-radius: 7px;
+  box-shadow: 0 1px 3px #182d4608;
+  filter: none;
+}
+.device-node.network-device:not(.rack-mounted)::before{ display: none; }
+.device-node.network-device:not(.rack-mounted):hover{ border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.device-node.network-device.is-selected:not(.rack-mounted){
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px var(--selection-halo);
+}
+.device-node.network-device:is(.device-kind-cloud, .device-kind-site):not(.rack-mounted),
+.device-node.network-device:is(.device-kind-cloud, .device-kind-site).is-selected:not(.rack-mounted){
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.network-device:not(.rack-mounted) .node-lock{ top: 5px; right: 5px; z-index: 1; background: transparent; }
+.network-device:not(.rack-mounted) .node-lock.card-lock{
+  top: auto;
+  right: -4px;
+  bottom: -4px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+}
+[data-theme="dark"] .device-node.network-device:not(.rack-mounted):not(.is-selected){ border-color: var(--topology-node-border); }
+[data-theme="dark"] .device-node.network-device:not(.rack-mounted):hover{ border-color: var(--accent); }
+[data-theme="dark"] .device-node.network-device.is-selected:not(.rack-mounted){ border-color: var(--accent); }

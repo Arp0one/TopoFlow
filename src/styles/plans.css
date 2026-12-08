@@ -1,0 +1,1342 @@
+/* Plans workspace: floor plan, walls, devices on the plan, Wi-Fi coverage, camera fields, 3D view. */
+
+.unit-pill,
+.placed-indicator {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  color: var(--accent);
+  border-radius: 5px;
+  font-size: 10px;
+}
+
+.rack-installed-device > button,
+.plan-device > button { flex: 0 0 22px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 5px; color: var(--muted); }
+
+.rack-installed-device > button:hover,
+.plan-device > button:hover { background: var(--hover); }
+
+.plan-list-item { display: flex; text-align: left; width: 100%; align-items: center; gap: 9px; margin: 2px 0; padding: 7px 8px; min-height: 56px; border: 0; border-radius: 4px; }
+
+.plan-list-item:hover { background: var(--hover); }
+
+.plan-list-item.active { border-color: color-mix(in srgb, var(--accent) 32%, var(--line)); background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+
+.plan-list-icon { display: grid; color: var(--accent); flex: 0 0 31px; width: 31px; height: 31px; place-items: center; border-radius: 6px; background: none; border: 0; }
+
+.plan-list-item > span:last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.plan-list-item strong { overflow: hidden; color: var(--text); text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 14px; }
+
+.plan-list-item small { overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+
+.plan-side-section { display: flex; flex-direction: column; padding: 20px; border: 0; gap: 8px; }
+
+.plan-side-section > strong { color: var(--text); font-size: 16px; font-weight: 500; }
+
+.plan-side-section > small { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+.plan-inventory { flex: 1; }
+
+.plan-inventory-device { cursor: grab; }
+
+.plan-main { display: flex; padding: 18px 22px 0; }
+
+.plan-heading-fields { flex: 1; }
+
+.plan-heading-fields label { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 4px; }
+
+.plan-heading-fields input,
+.plan-heading-fields select { width: 100%; min-width: 0; padding: 0 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); height: 36px; min-height: var(--workspace-control-height); border-radius: 5px; font-size: 12px; }
+
+.plan-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+.plan-actions .secondary { padding: 6px 9px; }
+
+.plan-toolbar button { display: inline-flex; align-items: center; gap: 6px; padding: 0 9px; border: 1px solid transparent; border-radius: 6px; color: var(--muted); font-size: 13px; min-height: 34px; }
+
+.plan-toolbar button:hover { background: var(--surface); }
+
+.plan-toolbar button.active { color: var(--accent); border-color: var(--line); background: var(--surface); }
+
+.plan-toolbar-hint { flex: 1; overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
+
+.plan-stage { background-size: 20px 20px; position: relative; flex: 0 0 auto; overflow: hidden; border: 0; border-radius: 0; box-shadow: none; border-color: var(--line); background-color: var(--plan-surface); background-image: linear-gradient(var(--plan-grid) 1px, transparent 1px), linear-gradient(90deg, var(--plan-grid) 1px, transparent 1px); }
+
+.plan-stage[style*="background-image: url"] { background-size: 100% 100%; background-repeat: no-repeat; }
+
+.plan-stage.drawing-wall { cursor: crosshair; }
+
+.plan-walls { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+.plan-walls line { stroke: #334c60; stroke-width: 10; stroke-linecap: square; }
+
+.plan-walls circle { fill: #2587a0; stroke: white; stroke-width: 3; }
+
+.plan-device:active { cursor: grabbing; }
+
+.plan-device-icon { flex: 0 0 30px; width: 30px; height: 30px; display: grid; place-items: center; color: var(--accent); border-radius: 6px; background: var(--hover); }
+
+.plan-device-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+
+.plan-device-copy strong { overflow: hidden; color: var(--text); text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 13px; }
+
+.plan-device-copy small { overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+
+.plan-rack { width: 180px; height: 92px; border: 2px solid #73899b; background: repeating-linear-gradient(0deg, var(--surface), var(--surface) 10px, var(--hover) 11px); }
+
+.plan-rack .plan-device-icon { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+
+.plan-footer { display: flex; color: var(--muted); align-items: center; justify-content: space-between; gap: 10px; min-height: 30px; font-size: 12px; border: 0; }
+
+@media (max-width: 680px) {
+  .plan-heading { flex-direction: column; }
+  .plan-heading-fields { flex-wrap: wrap; }
+  .plan-heading-fields label { min-width: 110px; }
+  .plan-toolbar-hint { display: none; }
+}
+
+/* Metric floor-plan editing tools. */
+
+.plan-toolbar-hint:not([hidden]){
+  flex: 1 1 240px;
+  min-width: 180px;
+  line-height: 1.4;
+  display: block;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 310px;
+  width: max-content;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--text);
+  white-space: normal;
+  text-align: center;
+  background: var(--surface);
+  border-radius: 4px;
+  bottom: 54px;
+}
+
+.plan-metric-field{
+  display: grid;
+  gap: 3px;
+  padding: 0 5px;
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.plan-metric-field > span:last-child{
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.plan-metric-field input{
+  width: 68px;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-metric-field input:focus{ outline: 2px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+
+.plan-size{
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted); font-size: 11px; }
+
+.plan-walls .plan-wall-dimension,
+.plan-walls .plan-area-label{
+  stroke-width: 4px;
+  paint-order: stroke;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.plan-walls .plan-wall-preview{
+  stroke-width: 5px;
+  stroke-dasharray: 8 5;
+  stroke-linecap: square;
+}
+
+.plan-walls .plan-wall-endpoint.snapped{
+  fill: #168fbd;
+  stroke: var(--surface);
+  stroke-width: 3px;
+}
+
+.plan-walls .plan-active-wall-anchor{
+  stroke: var(--surface);
+  stroke-width: 2.5px;
+  pointer-events: none;
+}
+
+.plan-walls .plan-angle-indicator circle{
+  fill: var(--surface);
+  stroke: #168fbd;
+  stroke-width: 2px;
+  filter: drop-shadow(0 1px 3px #17212b40);
+}
+
+.plan-walls .plan-calibration-preview{ stroke: #8a5bd6; }
+
+.plan-walls .plan-calibration-point{ fill: #8a5bd6; stroke: #fff; stroke-width: 3px; }
+
+.plan-scale-bar{
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 5px 7px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--text);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.plan-scale-bar i{ height: 5px; border: 1px solid currentColor; border-top: 0; }
+
+[data-theme="dark"] .plan-walls .plan-room-area{ fill: #46c7a01c; }
+
+[data-theme="dark"] .plan-walls .plan-wall-endpoint.snapped,
+[data-theme="dark"] .plan-walls .plan-active-wall-anchor{ fill: #69c9e5; }
+
+[data-theme="dark"] .plan-walls .plan-angle-indicator circle{ stroke: #69c9e5; }
+
+@media (max-width: 760px) {
+  .plan-toolbar-hint:not([hidden]){ flex-basis: 100%; order: 10; }
+  .plan-metric-field{ padding: 2px; }
+  .plan-size{ margin-left: auto; }
+}
+
+.unit-pill{
+  background: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.space-main{
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 0;
+}
+
+/* Floor plans: floor selector over the work area,
+shared inventory on the right. */
+
+.plan-workspace{
+  position: relative;
+}
+
+.plan-sidebar{
+  order: 2;
+  width: 310px;
+}
+
+.plan-main{
+  flex-direction: column;
+  order: 1;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.plan-heading{
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 14px;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.plan-picker{
+  z-index: 7;
+  position: relative;
+  min-width: 190px;
+  max-width: 320px;
+}
+
+.plan-picker > summary{
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+}
+
+.plan-picker > summary::-webkit-details-marker{
+  display: none;
+}
+
+.plan-picker > summary > span:first-of-type{
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.plan-picker-content{
+  position: absolute;
+  top: 48px;
+  left: 0;
+  width: 320px;
+  max-height: calc(100dvh - 165px);
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding-bottom: 16px;
+  box-shadow: 0 6px 22px #16263616;
+}
+
+.plan-picker-content .space-sidebar-heading{
+  min-height: 0;
+  padding: 16px;
+}
+
+.plan-picker-content .space-sidebar-heading .icon-button{
+  display: none;
+}
+
+.plan-create-button{
+  margin: 0 16px 10px;
+}
+
+.plan-list{
+  overflow: auto;
+  padding: 0 12px 12px;
+}
+
+.plan-heading-fields{
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 4px 16px 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  gap: 14px;
+}
+
+.plan-heading-fields label > span{
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.plan-toolbar-hint,
+.plan-size{
+  display: none;
+}
+
+.plan-scroll{
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 8px 0 70px;
+}
+
+@media (max-width: 1250px) {
+  .plan-sidebar{
+    width: 270px;
+  }
+}
+
+@media (max-width: 900px) {
+  .plan-sidebar{
+    width: 240px;
+  }
+  .plan-actions .secondary{
+    font-size: 12px;
+  }
+  .plan-picker{
+    min-width: 130px;
+  }
+}
+
+@media (max-width: 680px) {
+  .plan-workspace{
+    flex-direction: column;
+    overflow: auto;
+  }
+  .plan-sidebar{
+    width: 100%;
+    min-height: 240px;
+    max-height: 330px;
+    flex: 0 0 auto;
+  }
+  .plan-picker-content{
+    width: min(300px, calc(100vw - 78px));
+  }
+}
+
+@media (max-width: 680px) {
+  .plan-main{
+    height: calc(100dvh - 90px);
+    min-height: 500px;
+    flex: 0 0 auto;
+  }
+}
+
+.dimension-reset-button{
+  grid-column: 1 / -1;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--muted);
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.dimension-reset-button:hover:not(:disabled){
+  border-color: var(--line);
+  color: var(--accent);
+  background: var(--hover);
+}
+
+.dimension-reset-button:disabled{
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Final plan toolbar overrides: mirror Topology's compact icon rail. */
+
+.plan-toolbar{
+  inset: auto;
+  justify-content: flex-start;
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 3px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  height: 48px;
+  min-height: 48px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: 0 2px 6px #182d4610;
+}
+
+.plan-toolbar .plan-tool-switch,
+.plan-toolbar .tool-group{
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.plan-toolbar .icon-button,
+.plan-toolbar .plan-tool-mode,
+.plan-toolbar .plan-utility-button{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--muted);
+}
+
+.plan-toolbar .icon-button.active,
+.plan-toolbar .plan-tool-mode.active,
+.plan-toolbar .plan-utility-button.active{
+  color: var(--accent);
+  border-color: transparent;
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  box-shadow: none;
+}
+
+.plan-toolbar .tool-divider{
+  display: block;
+  flex: 0 0 1px;
+  height: 22px;
+  margin: 0 4px;
+  background: var(--line);
+}
+
+.plan-toolbar .plan-delete-wall > svg,
+.plan-toolbar .plan-delete-wall:disabled > svg{ color: #c44747; }
+
+.plan-toolbar .plan-scale-inline{
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: 0 4px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.plan-toolbar .plan-scale-inline > span{ font-size: 12px; }
+
+.plan-toolbar .plan-scale-inline input{
+  width: 54px;
+  height: 30px;
+  padding: 0 5px;
+  text-align: right;
+  border-radius: 4px;
+}
+
+.plan-toolbar .plan-scale-inline small{ color: var(--muted); font-size: 11px; }
+
+.plan-toolbar .plan-metric-field{ display: inline-flex; align-items: center; gap: 5px; }
+
+.plan-toolbar .plan-metric-field > span:first-child{ font-size: 11px; }
+
+.plan-toolbar .plan-metric-field > span:last-child{ gap: 3px; }
+
+.plan-toolbar .plan-metric-field input{ width: 54px; height: 30px; }
+
+.plan-toolbar .plan-size{ display: none; }
+
+@media (max-width: 900px) {
+  .plan-toolbar{ flex-wrap: wrap; justify-content: center; height: auto; }
+}
+
+/* Keep wall editing marks quiet and consistent in both themes. */
+
+.plan-walls .plan-angle-indicator{ pointer-events: none; }
+
+.plan-walls .plan-angle-indicator path{
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  fill: none;
+  stroke: var(--plan-wall-active);
+}
+
+.plan-walls .plan-angle-indicator text{
+  stroke-width: 3px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  fill: var(--plan-label-text);
+  stroke: var(--plan-label-halo);
+}
+
+.plan-walls .plan-wall-grip-hit{
+  fill: transparent;
+  stroke: transparent;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: all;
+}
+
+.plan-walls .plan-wall-grip-hit:active{ cursor: grabbing; }
+
+.plan-walls .plan-wall-grip-center{
+  fill: var(--surface);
+  stroke: #69868e;
+  stroke-width: 2px;
+}
+
+[data-theme="dark"] .plan-walls .plan-wall-grip-center{ stroke: #a3b9bf; }
+
+/* Architectural walls: one solid stroke; never let theme rules expose the hit target. */
+
+.plan-walls .plan-wall{
+  fill: none;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  filter: none;
+}
+
+.plan-walls .plan-wall-hit-area{
+  cursor: pointer;
+  fill: none;
+  stroke: transparent;
+  stroke-width: 22px;
+  stroke-linecap: round;
+  filter: none;
+  pointer-events: stroke;
+}
+
+.plan-walls .plan-wall-endpoint-target{ pointer-events: none; }
+
+.plan-walls .plan-wall-endpoint-target.interactive{ cursor: crosshair; pointer-events: all; }
+
+.plan-walls .plan-wall-endpoint-hit{ fill: transparent; stroke: transparent; pointer-events: all; }
+
+.plan-walls .plan-wall-snap-ring.active{
+  opacity: 1;
+  stroke-width: 2.5px;
+  fill: color-mix(in srgb, var(--plan-anchor) 35%, transparent);
+  stroke: var(--plan-wall-active);
+}
+
+.plan-stage.pan-tool{ cursor: grab; user-select: none; }
+
+.plan-stage.pan-tool:active{ cursor: grabbing; }
+
+.plan-stage.selecting-area{ cursor: crosshair; user-select: none; }
+
+.plan-walls .plan-wall.plan-wall-selected{ stroke: #1689ad; opacity: 1; }
+
+[data-theme="dark"] .plan-walls .plan-wall.plan-wall-selected{ stroke: #69c9e5; }
+
+.icon-button,
+.workspace-rail-item,
+.plan-toolbar button,
+.toolbar .icon-button,
+.tool-menu > summary{ transition: color .14s ease, background-color .14s ease, border-color .14s ease; }
+
+.workspace-rail-item:focus-visible,
+.legal-tabs button:focus-visible,
+.modal button:focus-visible,
+.modal a:focus-visible,
+.rack-installed-device:focus-visible,
+.plan-wall-hit-area:focus-visible,
+.plan-wall-endpoint-target:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.plan-image-background{
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.plan-pdf-background{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none; z-index: 0; }
+
+.plan-walls .plan-room-area{
+  stroke: none; fill: var(--plan-area-fill); }
+
+.plan-walls .plan-wall,
+.plan-walls .plan-wall-selected{ stroke: var(--plan-wall); }
+
+.plan-walls .plan-wall-selected{ opacity: 1; filter: none; }
+
+.plan-walls .plan-wall-endpoint,
+.plan-walls .plan-active-wall-anchor{ fill: var(--plan-anchor); }
+
+.plan-walls .plan-wall-endpoint{
+  pointer-events: none;
+  stroke-width: 1.5px; stroke: var(--plan-surface); }
+
+.plan-walls .plan-wall-dimension{ fill: var(--plan-label-text); stroke: var(--plan-label-halo); }
+
+.plan-walls .plan-area-label{
+  font-size: 17px; fill: var(--plan-area); stroke: var(--plan-label-halo); }
+
+.plan-walls .plan-wall-preview{
+  opacity: .8; stroke: var(--plan-wall-active); }
+
+.plan-walls .plan-wall-snap-ring{
+  transition: fill .12s ease, stroke .12s ease, opacity .12s ease, stroke-width .12s ease;
+  stroke-width: 1.5px;
+  opacity: .72;
+  vector-effect: non-scaling-stroke; fill: color-mix(in srgb, var(--plan-anchor) 12%, transparent); stroke: var(--plan-anchor); }
+
+.plan-selection-rectangle{
+  position: absolute;
+  z-index: 5;
+  border: 1px solid #1989ad;
+  pointer-events: none; border-color: var(--plan-selection); background: color-mix(in srgb, var(--plan-selection) 12%, transparent); }
+
+[data-theme="dark"] .plan-walls .plan-wall,
+[data-theme="dark"] .plan-walls .plan-wall-selected{ stroke: var(--plan-wall); }
+
+[data-theme="dark"] .plan-walls .plan-wall-selected{ opacity: 1; filter: none; }
+
+[data-theme="dark"] .plan-walls .plan-wall-endpoint,
+[data-theme="dark"] .plan-walls .plan-active-wall-anchor{ fill: var(--plan-anchor); stroke: var(--plan-label-halo); }
+
+[data-theme="dark"] .plan-walls .plan-wall-preview,
+[data-theme="dark"] .plan-walls .plan-angle-indicator path{ stroke: var(--plan-wall-active); }
+
+[data-theme="dark"] .plan-walls .plan-wall-dimension,
+[data-theme="dark"] .plan-walls .plan-area-label,
+[data-theme="dark"] .plan-walls .plan-angle-indicator text{ stroke: var(--plan-label-halo); }
+
+[data-theme="dark"] .plan-walls .plan-wall-dimension,
+[data-theme="dark"] .plan-walls .plan-angle-indicator text{ fill: var(--plan-label-text); }
+
+[data-theme="dark"] .plan-walls .plan-area-label{ fill: var(--plan-area); }
+
+[data-theme="dark"] .plan-walls .plan-wall-snap-ring{
+  opacity: .82; fill: color-mix(in srgb, var(--plan-anchor) 12%, transparent); stroke: var(--plan-anchor); }
+
+[data-theme="dark"] .plan-walls .plan-wall-snap-ring.active{
+  stroke-width: 2.5px;
+  opacity: 1; fill: color-mix(in srgb, var(--plan-anchor) 35%, transparent); stroke: var(--plan-wall-active); }
+
+[data-theme="dark"] .plan-selection-rectangle{ border-color: var(--plan-selection); background: color-mix(in srgb, var(--plan-selection) 12%, transparent); }
+
+.plan-device{
+  display: flex;
+  position: absolute;
+  z-index: 2;
+  width: 148px;
+  height: 68px;
+  align-items: center;
+  gap: 7px;
+  padding: 7px;
+  border: 1px solid #a7bac9;
+  border-radius: 7px;
+  cursor: grab;
+  box-shadow: none; border-color: var(--line); background: color-mix(in srgb, var(--surface) 95%, var(--accent)); }
+
+.placed-indicator{
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border-radius: 50%; background: var(--success); }
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled{ color: color-mix(in srgb, var(--muted) 78%, var(--surface)); }
+
+.rack-view-controls select{
+  height: 34px;
+  min-width: 102px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.rack-size-field select,
+.rack-size-field input{
+  height: 30px;
+  min-width: 74px;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.rack-face-header > button{
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  border-radius: 3px;
+}
+
+.rack-device-height select{ width: 42px; height: 18px; padding: 0; border: 0; background: transparent; color: inherit; font-size: 11px; }
+
+@media (max-width: 680px){
+  .plan-actions{ flex-wrap: wrap; max-width: 100%; gap: 6px; }
+  .plan-actions .secondary{ min-width: 0; }
+}
+
+/* Racks on floor plans: footprint to scale seen from above (front edge marked), name below,
+   and a small front view of the rack shown on hover or focus. */
+
+.plan-device.plan-rack{
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.plan-rack-footprint{
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid color-mix(in srgb, var(--text) 70%, var(--surface));
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--text) 9%, transparent) 5px 6px),
+    color-mix(in srgb, var(--text) 10%, var(--surface));
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--surface) 70%, transparent);
+}
+
+/* Front (door) side: the bottom edge. */
+
+.plan-rack-front{
+  position: absolute;
+  right: -1.5px;
+  bottom: -1.5px;
+  left: -1.5px;
+  height: 5px;
+  border-radius: 0 0 2px 2px;
+  background: var(--accent);
+}
+
+.plan-rack-label{
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.plan-rack-label strong{ color: var(--text); font-size: 12px; font-weight: 650; }
+
+.plan-rack-label small{ color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+.plan-device.plan-rack > button,
+.plan-device.plan-ap > button{
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  opacity: 0;
+}
+
+.plan-device.plan-rack:hover > button,
+.plan-device.plan-rack:focus-within > button,
+.plan-device.plan-ap:hover > button,
+.plan-device.plan-ap:focus-within > button{ opacity: 1; }
+
+.plan-device.plan-rack:focus-visible,
+.plan-device.plan-ap:focus-visible{ outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.plan-rack-facade{
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  left: calc(100% + 14px);
+  display: none;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--workspace-panel-radius);
+  background: var(--surface);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--text) 20%, transparent);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.plan-device.plan-rack:hover .plan-rack-facade,
+.plan-device.plan-rack:focus .plan-rack-facade{ display: flex; }
+
+.plan-rack-elevation{
+  position: relative;
+  flex: 0 0 52px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--line) 60%, var(--surface)) 0 6px, var(--bg) 6px calc(100% - 6px), color-mix(in srgb, var(--line) 60%, var(--surface)) calc(100% - 6px));
+}
+
+.plan-rack-elevation i{ position: absolute; left: 7px; right: 7px; border-radius: 1px; opacity: .85; }
+
+.plan-rack-contents{ display: flex; flex-direction: column; gap: 3px; min-width: 150px; max-width: 230px; font-size: 11.5px; color: var(--text); }
+
+.plan-rack-contents strong{ margin-bottom: 3px; font-size: 12px; font-weight: 650; }
+
+.plan-rack-contents span{ display: flex; align-items: center; gap: 6px; overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+
+.plan-rack-contents i{ flex: 0 0 8px; width: 8px; height: 8px; border-radius: 2px; }
+
+/* The hovered / focused rack (and its front view) stays above its neighbours. */
+
+.plan-device.plan-rack:hover,
+.plan-device.plan-rack:focus,
+.plan-device.plan-rack:focus-within{ z-index: 30; }
+
+/* Dark theme: floating layers (menus, popovers, tooltips, toasts) sit on the highest surface
+   level, above panels; running text is at least 13 px and headings step up more clearly. */
+
+[data-theme="dark"] :is(.language-menu, .tool-menu-content, .quick-search, .cable-choice, .rack-port-tooltip, .plan-rack-facade, .toast){
+  background: var(--node);
+  border-color: var(--line);
+  box-shadow: 0 10px 28px #0a0d1280;
+}
+
+/* Presentation mode, Baies: the rack in 3D (CSS transforms, sizes in px computed from millimetres). */
+
+.rack3d-stage,
+.plan3d-stage{
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  perspective: 2600px;
+  perspective-origin: 50% 38%;
+  background: radial-gradient(ellipse at 50% 30%, var(--surface), var(--bg) 78%);
+  color: var(--text);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+
+.rack3d-stage.is-dragging,
+.plan3d-stage.is-dragging{ cursor: grabbing; }
+
+/* Presentation mode, Plans: the floor plan in 3D. Sizes are in plan pixels, scaled by --plan-k. */
+
+.plan3d-anchor{ position: relative; width: 0; height: 0; transform-style: preserve-3d; }
+
+.plan3d-floor{
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  background-color: var(--plan-surface);
+  background-image: linear-gradient(var(--plan-grid) 1px, transparent 1px), linear-gradient(90deg, var(--plan-grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  box-shadow: 0 0 0 1px var(--line), 0 30px 60px #0f1f3322;
+}
+
+.plan3d-stage{ perspective-origin: 50% 50%; }
+
+.plan3d-background{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.plan3d-areas{ position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+.plan3d-areas polygon{ fill: var(--plan-area-fill); stroke: none; }
+
+.plan3d-areas text{ fill: var(--plan-area); font-weight: 600; text-anchor: middle; dominant-baseline: middle; }
+
+.plan3d-box,
+.plan3d-item{ position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+
+.plan3d-face{ position: absolute; left: 0; top: 0; box-sizing: border-box; backface-visibility: hidden; }
+
+.plan3d-wall .plan3d-face{ background: color-mix(in srgb, var(--plan-wall) 62%, var(--surface)); }
+
+.plan3d-wall .plan3d-face-top{ background: var(--plan-wall); }
+
+.plan3d-wall .plan3d-face-front,
+.plan3d-wall .plan3d-face-back{ background: color-mix(in srgb, var(--plan-wall) 48%, var(--surface)); }
+
+.plan3d-rack .plan3d-face{ background: var(--rack-rail); border: 1px solid #ffffff1a; }
+
+.plan3d-rack .plan3d-face-top{ background: linear-gradient(#ffffff10, transparent), var(--rack-rail); }
+
+.plan3d-rack.is-selected .plan3d-face{ border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+
+.plan3d-rack-front{
+  position: absolute;
+  inset: 6% 12%;
+  display: block;
+  background: #11161c;
+}
+
+.plan3d-rack-front i{ position: absolute; left: 0; right: 0; box-shadow: inset 0 -1px #00000066; opacity: .9; }
+
+.plan3d-spot{
+  position: absolute;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  transform: translate(-50%, -50%) scale(.45);
+  pointer-events: none;
+}
+
+.plan3d-spot.is-selected{ background: color-mix(in srgb, var(--accent) 40%, transparent); }
+
+/* Access points and cameras fixed on the ceiling or a wall: the device up there, a plumb line to the floor. */
+
+.plan3d-spot.is-floor{ border-style: dashed; border-width: 1.5px; background: transparent; opacity: .7; transform: translate(-50%, -50%); }
+
+.plan3d-plumb{
+  position: absolute;
+  width: 0;
+  border-left: 1.5px dashed color-mix(in srgb, var(--accent) 70%, transparent);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.plan3d-mount{
+  position: absolute;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  pointer-events: none;
+}
+
+.plan3d-mount.is-selected{ background: color-mix(in srgb, var(--accent) 35%, var(--surface)); }
+
+.plan3d-mounted-camera .plan3d-mount{ border-color: #c2410c; border-radius: 22%; box-shadow: 0 0 0 3px #c2410c33; }
+
+.plan3d-mounted-camera .plan3d-spot,
+.plan3d-mounted-camera .plan3d-plumb{ border-color: #ea580c; }
+
+/* Device signs: drawn flat above the scene at the projected positions (see projectPlanPoint). */
+
+.plan3d-signs{ position: fixed; inset: 0; pointer-events: none; }
+
+/* A wall outlet in the 3D view: its symbol and label, flat over the scene like the device signs. */
+.plan3d-outlet{ position: absolute; display: flex; align-items: center; gap: 3px; transform: translate(-11px, -50%); pointer-events: none; }
+
+.plan3d-outlet > svg{ width: 22px; height: 22px; flex: none; }
+
+.plan3d-outlet > span{ padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+
+.plan3d-sign{
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 220px;
+  padding: 5px 9px 5px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 4px 14px #0f1f3326;
+  color: var(--text);
+  text-align: left;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 9px));
+  cursor: pointer;
+}
+
+/* A small tail points at the device position. */
+
+.plan3d-sign::after{
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.plan3d-sign:hover,
+.plan3d-sign.is-selected{ border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent), 0 4px 14px #0f1f3326; }
+
+.plan3d-sign.is-selected::after{ border-color: var(--accent); }
+
+.plan3d-sign:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.plan3d-sign > span{ display: grid; min-width: 0; line-height: 1.2; }
+
+.plan3d-sign strong{ overflow: hidden; font-size: 12.5px; text-overflow: ellipsis; }
+
+.plan3d-sign small{ color: var(--muted); font-size: 11px; }
+
+.plan3d-sign img{ width: 18px; height: 18px; object-fit: contain; border-radius: 22%; }
+
+.plan3d-sign-symbol{ flex: none; width: 26px; height: 26px; }
+
+/* Wi-Fi access points on floor plans: a round marker, the name below, and the coverage map. */
+
+.plan-device.plan-ap{
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+  cursor: pointer;
+}
+
+.plan-ap-marker{
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent), 0 2px 8px #0f1f3333;
+  color: var(--accent);
+}
+
+.plan-ap-label{
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.plan-wifi-zones{ position: absolute; left: 0; top: 0; z-index: 0; overflow: visible; pointer-events: none; }
+
+.plan-wifi-zones circle{ fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-dasharray: 8 5; }
+
+.plan-wifi-zones text{ fill: #1d4ed8; font-size: 12px; font-weight: 650; text-anchor: middle; paint-order: stroke; stroke: #ffffffd9; stroke-width: 3px; }
+
+.plan-wifi-legend-zone{ display: flex; align-items: center; gap: 6px; font-size: 11.5px; }
+
+.plan-wifi-legend-zone i{ flex: none; width: 18px; height: 0; border-top: 2px dashed #1d4ed8; }
+
+.plan-wifi-coverage{
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  opacity: .6;
+  pointer-events: none;
+}
+
+.plan3d-floor .plan-wifi-coverage{ opacity: .68; }
+
+/* IP cameras on floor plans: a rounded-square body, a lens pointing where it looks, its field of view. */
+
+.plan-device.plan-camera{ border-radius: 9px; }
+
+.plan-camera-marker{
+  position: relative;
+  border-color: #c2410c;
+  border-radius: 9px;
+  box-shadow: 0 0 0 4px #c2410c22, 0 2px 8px #0f1f3333;
+  color: #c2410c;
+}
+
+.plan-camera-lens{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The lens: a small wedge just outside the body, on the side the camera faces. */
+
+.plan-camera-lens::after{
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 1px);
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 9px solid #c2410c;
+  transform: translateY(-50%);
+}
+
+.plan-camera-turn{
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  display: flex;
+  gap: 4px;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+
+.plan-device.plan-camera:hover .plan-camera-turn,
+.plan-device.plan-camera:focus-within .plan-camera-turn{ opacity: 1; }
+
+.plan-camera-turn button{
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.plan-camera-turn button:hover{ border-color: #c2410c; color: #c2410c; }
+
+.plan-camera-fields{
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.plan-camera-fields polygon{
+  fill: #f9731629;
+  stroke: #ea580c;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+  stroke-linejoin: round;
+}
+
+.plan3d-floor .plan-camera-fields polygon{ fill: #f9731638; }
+
+.plan-wifi-band,
+.plan3d-band{ height: 28px; padding: 0 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 12px; }
+
+/* The Wi-Fi band, under « Couverture Wi-Fi » in the plan's display menu. */
+.tool-menu-content > .plan-wifi-band{ margin: 2px 10px 6px 39px; }
+
+.plan-wifi-legend{
+  position: absolute;
+  top: 78px;
+  right: 30px;
+  z-index: 5;
+  display: grid;
+  gap: 5px;
+  width: 230px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  box-shadow: 0 6px 20px #0f1f3320;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.plan3d-stage .plan-wifi-legend{ position: fixed; top: auto; right: 18px; bottom: 18px; cursor: default; }
+
+.plan-wifi-scale{ display: grid; grid-auto-flow: column; height: 9px; overflow: hidden; border-radius: 5px; }
+
+.plan-wifi-scale-labels{ display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+
+.plan-wifi-legend small{ color: var(--muted); font-size: 10.5px; line-height: 1.4; }
+
+.plan-side-section-heading{ flex-direction: row; align-items: flex-start; justify-content: space-between; }
+
+.plan-side-section-heading > span{ display: grid; gap: 8px; }
+
+.plan-side-section-heading strong{ font-size: 16px; font-weight: 500; }
+
+.plan-side-section-heading small{ font-size: 13px; line-height: 1.6; }
+
+/* Plans: settings of the selected access point or camera, at the top of the side panel. */
+
+.plan-device-settings{ display: grid; gap: 10px; margin-bottom: 14px; padding: 12px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 9px; background: color-mix(in srgb, var(--accent) 4%, var(--surface)); }
+
+.plan-device-settings > header{ display: flex; align-items: center; gap: 10px; }
+
+.plan-device-settings > header > span:nth-child(2){ display: grid; flex: 1; min-width: 0; }
+
+.plan-device-settings > header strong{ overflow: hidden; color: var(--text); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+
+.plan-device-settings > header small{ color: var(--muted); font-size: 12px; }
+
+.plan-device-settings-fields{ display: grid; gap: 8px; }
+
+.plan-device-settings-hint{ margin: 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+
+.plan-device-settings-remove{ justify-self: start; }
+
+.plan-inventory-device[role="button"]{ cursor: pointer; }
+
+.plan-inventory-device.is-selected{ border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+
+.plan-device.plan-ap.is-selected .plan-ap-marker{ box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 40%, transparent), 0 2px 8px #0f1f3333; }
+
+.plan-device.plan-camera.is-selected .plan-ap-marker{ box-shadow: 0 0 0 5px #c2410c55, 0 2px 8px #0f1f3333; }
+
+/* The side panel scrolls as a whole: racks, access points and cameras each show all their rows;
+   the settings of the selected device stay on top. */
+
+.space-sidebar.plan-sidebar{ overflow-y: auto; }
+
+.plan-sidebar .space-inventory.plan-inventory{ flex: none; overflow: visible; }
+
+/* Wall outlets: an electrical socket (orange on a UPS) or a network RJ45 socket, with its label towards the room. */
+.plan-outlet{ position: absolute; z-index: 3; }
+
+.plan-outlet-symbol{ display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border-radius: 50%; background: transparent; cursor: grab; }
+
+.plan-outlet-symbol svg{ width: 100%; height: 100%; overflow: visible; }
+
+.plan-outlet.is-power svg circle:not(.pin){ fill: var(--surface); stroke: var(--text); stroke-width: 1.8; }
+
+.plan-outlet.is-power svg .pin{ fill: var(--text); }
+
+.plan-outlet.is-power.is-ups svg circle:not(.pin){ fill: color-mix(in srgb, var(--warning) 22%, var(--surface)); stroke: var(--warning); stroke-width: 2.4; }
+
+.plan-outlet.is-ups svg .pin{ fill: var(--warning); }
+
+.plan-outlet.is-network svg rect{ fill: var(--surface); stroke: var(--accent); stroke-width: 1.8; }
+
+.plan-outlet.is-network svg .notch{ fill: var(--accent); }
+
+.plan-outlet.selected .plan-outlet-symbol{ box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+
+.plan-outlet.is-network.selected .plan-outlet-symbol{ border-radius: 6px; }
+
+.plan-outlet-label{ position: absolute; transform: translate(-50%, -50%); padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700; line-height: 1.5; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+
+.plan-outlet.is-ups .plan-outlet-label{ border-color: color-mix(in srgb, var(--warning) 50%, var(--line)); color: color-mix(in srgb, var(--warning) 80%, var(--text)); }
+
+/* An outlet's row in the side panel: its symbol, its label and kind. */
+.plan-outlet-row{ position: static; width: 100%; text-align: left; }
+
+.plan-outlet-row-symbol{ display: grid; place-items: center; width: 34px; height: 34px; flex: none; }
+
+.plan-outlet-row-symbol svg{ width: 24px; height: 24px; }
+
+.plan-side-section-heading .icon-button.active{ background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); }
+
+.plan-outlet-settings-icon{ display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--bg); color: var(--text); }
+
+.plan-outlet-settings-icon.is-network{ border-radius: 7px; color: var(--accent); }
+
+.plan-sidebar .plan-device-settings{ position: sticky; top: 0; z-index: 2; box-shadow: 0 6px 14px -8px #0f1f3340; background: var(--surface); }

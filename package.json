@@ -1,0 +1,54 @@
+{
+  "name": "topoflow",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Elastic-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "lint": "eslint --max-warnings 0 .",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\" \"tests/**/*.ts\" \"*.ts\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\" \"tests/**/*.ts\" \"*.ts\"",
+    "help:captures": "node scripts/help-captures.mjs",
+    "landing:captures": "node scripts/landing-captures.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@xyflow/react": "^12.12.1",
+    "dompurify": "^3.5.1",
+    "fflate": "^0.8.3",
+    "html-to-image": "1.11.11",
+    "idb": "^8.0.0",
+    "jspdf": "^4.0.0",
+    "lucide-react": "^0.468.0",
+    "pdfjs-dist": "^5.4.394",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

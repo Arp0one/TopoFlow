@@ -1,0 +1,3380 @@
+{
+  "version": 1,
+  "id": "9cd5febd-3fc5-4730-bee7-50fa9bb46605",
+  "name": "demo-en",
+  "updatedAt": "2026-11-04T19:03:39.708Z",
+  "devices": [
+    {
+      "id": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "type": "site",
+      "name": "Head office · Paris",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "12 rue des Lilas, 75011 Paris",
+      "manufacturer": "",
+      "model": "",
+      "serial": "",
+      "location": "",
+      "ip": "",
+      "mask": "",
+      "mac": "",
+      "vlan": "",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": []
+    },
+    {
+      "id": "db78a314-adb2-442b-8063-ccbea2a7018c",
+      "type": "site",
+      "name": "Branch · Lyon",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "4 quai Saint-Antoine, 69002 Lyon",
+      "manufacturer": "",
+      "model": "",
+      "serial": "",
+      "location": "",
+      "ip": "",
+      "mask": "",
+      "mac": "",
+      "vlan": "",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": []
+    },
+    {
+      "id": "0547f237-0600-4d65-bcfc-e357d565d5d6",
+      "type": "cloud",
+      "name": "Internet",
+      "locked": false,
+      "width": 256,
+      "height": 128,
+      "description": "",
+      "manufacturer": "",
+      "model": "",
+      "serial": "",
+      "location": "",
+      "ip": "",
+      "mask": "",
+      "mac": "",
+      "vlan": "",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": []
+    },
+    {
+      "id": "b4ea1c71-d7e8-4448-9f30-d791c0513fb1",
+      "type": "saas",
+      "name": "Tuta",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "Encrypted email",
+      "manufacturer": "Tuta",
+      "model": "",
+      "serial": "",
+      "location": "",
+      "ip": "",
+      "mask": "",
+      "mac": "",
+      "vlan": "",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [],
+      "iconId": "default:tuta"
+    },
+    {
+      "id": "7558701e-59a7-42cb-b257-bacf71a71254",
+      "type": "saas",
+      "name": "Infomaniak kDrive",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "Infomaniak",
+      "model": "",
+      "serial": "",
+      "location": "",
+      "ip": "",
+      "mask": "",
+      "mac": "",
+      "vlan": "",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [],
+      "iconId": "default:infomaniak"
+    },
+    {
+      "id": "173a71c4-1185-4678-81a2-15c811d3d7f8",
+      "type": "domain",
+      "name": "example.com",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "Infomaniak",
+      "model": "",
+      "serial": "",
+      "location": "",
+      "ip": "",
+      "mask": "",
+      "mac": "",
+      "vlan": "",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [],
+      "iconId": "default:infomaniak",
+      "expires": "2026-11-25"
+    },
+    {
+      "id": "e002b68b-0ace-42a2-bff7-c96070472e0c",
+      "type": "box",
+      "name": "Box Orange Pro",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "",
+      "model": "",
+      "serial": "",
+      "location": "",
+      "ip": "",
+      "mask": "",
+      "mac": "",
+      "vlan": "",
+      "notes": "Router mode (NAT): the firewall gets a private address on its WAN.",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "37bc8d52-da94-4137-bdfa-c1cfff135739",
+          "name": "LAN1",
+          "type": "RJ45 2.5G",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "92a0bce9-808b-4649-bc6c-470399973398",
+          "name": "LAN2",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "dacd3d6f-e1f4-4abc-855a-a355b246e573",
+          "name": "LAN3",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "266d371c-78d8-4c73-ae2d-2286cbe63fdf",
+          "name": "LAN4",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:orange",
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "boxMode": "nat",
+      "publicIp": "203.0.113.10"
+    },
+    {
+      "id": "2e087bd5-1c7e-4912-aa1d-9b033d01dd52",
+      "type": "firewall",
+      "name": "FortiGate firewall",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "Fortinet",
+      "model": "FortiGate 60F",
+      "serial": "FGT60F-0001",
+      "location": "",
+      "ip": "192.168.10.1",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "10, 20, 30, 40, 50",
+      "notes": "",
+      "adminUrl": "https://192.168.10.1",
+      "extra": "",
+      "ports": [
+        {
+          "id": "1f766d72-8d39-4bba-8628-f6af44d0cd52",
+          "name": "wan1",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "70fc7469-fabf-487d-b4c9-5872808662ea",
+          "name": "internal1",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "f665b0d9-a91c-4501-ac26-3fc0b5b1b30d",
+          "name": "ha",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "4908b37b-358a-4762-aed9-86c646f07963",
+          "name": "wan2",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "ec1f04a6-7536-4dd7-a337-2b34cb30c634",
+          "name": "dmz",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "e80a836f-1b9e-4257-8f30-72c96f00203d",
+          "name": "internal2",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "31c2dfe7-04f9-41d1-b4a4-cd627fedcb89",
+          "name": "internal3",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "b2902496-622b-4cfc-885d-83501b81be40",
+          "name": "internal4",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "7b4fc908-1d79-47b0-bb0d-3936b9cb20c6",
+          "name": "internal5",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "be6735e4-f4f0-42cf-8a52-dd812a7c60b9",
+          "name": "internal6",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "services": [
+        {
+          "id": "7d6a2bfe-5836-4c24-a4ba-c1beacf2b837",
+          "name": "OpenVPN",
+          "iconId": "default:openvpn"
+        },
+        {
+          "id": "27d7aa3d-9c1a-4b16-9115-d268edc96d40",
+          "name": "WireGuard",
+          "iconId": "default:wireguard"
+        }
+      ],
+      "rackDepth": 260,
+      "interfaces": [
+        {
+          "id": "985b19d5-f0bc-4d4a-882a-3c2c082e2d09",
+          "name": "WAN",
+          "ip": "192.168.1.2",
+          "mask": "255.255.255.0",
+          "vlan": ""
+        },
+        {
+          "id": "b2f34b81-794b-4ee1-9dbc-b37fe51b83cf",
+          "name": "LAN",
+          "ip": "192.168.10.1",
+          "mask": "255.255.255.0",
+          "vlan": "10",
+          "primary": true,
+          "ipv6": "2001:db8:10::1"
+        },
+        {
+          "id": "57299fe1-4580-4e23-99c3-e2aa03c6cf1f",
+          "name": "Servers",
+          "ip": "192.168.20.1",
+          "mask": "255.255.255.0",
+          "vlan": "20"
+        },
+        {
+          "id": "caf0836a-c915-4597-94a3-6467ed8e2791",
+          "name": "Wi-Fi",
+          "ip": "192.168.30.1",
+          "mask": "255.255.255.0",
+          "vlan": "30"
+        },
+        {
+          "id": "5afa0a19-7ce2-4cbe-9995-6eb6103d48a3",
+          "name": "VoIP",
+          "ip": "192.168.40.1",
+          "mask": "255.255.255.0",
+          "vlan": "40"
+        },
+        {
+          "id": "61b1dd32-8b4a-5f5e-bc5a-0f5e1dd76aa9",
+          "name": "Guests",
+          "ip": "192.168.50.1",
+          "mask": "255.255.255.0",
+          "vlan": "50"
+        }
+      ],
+      "redundancy": {
+        "mode": "ha",
+        "group": "FW-HA"
+      },
+      "firmware": "FortiOS 7.4.7",
+      "purchaseDate": "2024-03-12",
+      "warrantyEnd": "2027-03-12",
+      "supportEnd": "2029-03-12",
+      "ipv6": "2001:db8:10::1",
+      "routing": "static",
+      "routes": "0.0.0.0/0 → 192.168.1.1"
+    },
+    {
+      "id": "16785a3a-6a1e-5eea-9b99-508e79fa61b0",
+      "type": "firewall",
+      "name": "FortiGate firewall standby",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "Fortinet",
+      "model": "FortiGate 60F",
+      "serial": "",
+      "location": "",
+      "ip": "192.168.10.252",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "10, 20, 30, 40, 50",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "6fb7ea94-5269-5aa4-bb2d-ffe273ec339d",
+          "name": "wan1",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "cec6286b-201b-535d-997a-8aa1e6c5697b",
+          "name": "internal1",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "01321994-db0b-50f6-a142-816332fb7052",
+          "name": "ha",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "80049ef8-be3b-5421-8b35-6162d82059b7",
+          "name": "wan2",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "8f9c353a-2035-5156-b4d6-d20e7a7354f5",
+          "name": "dmz",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "a58bf19f-4c08-5182-a055-f09c5ec73692",
+          "name": "internal2",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "576c67c5-3db4-5fb9-a5bb-358a161ae6ce",
+          "name": "internal3",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "351878e2-a44e-5b9e-ae9a-5fc307b0193d",
+          "name": "internal4",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "fd481cdd-e39d-56fb-9a80-29dc82f9c6c7",
+          "name": "internal5",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "51155994-1f36-5534-9023-7d06ab23fc80",
+          "name": "internal6",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "rackDepth": 260,
+      "interfaces": [
+        {
+          "id": "2dcf9553-2626-52ed-ad61-14422b6c68d9",
+          "name": "WAN",
+          "ip": "192.168.1.252",
+          "mask": "255.255.255.0",
+          "vlan": ""
+        },
+        {
+          "id": "b219e557-9a8d-5f48-930c-e71ef084d14e",
+          "name": "LAN",
+          "ip": "192.168.10.252",
+          "mask": "255.255.255.0",
+          "vlan": "10",
+          "primary": true,
+          "ipv6": "2001:db8:10::252"
+        },
+        {
+          "id": "c8a35656-cadb-5e73-b818-c54d54c871f3",
+          "name": "Servers",
+          "ip": "192.168.20.252",
+          "mask": "255.255.255.0",
+          "vlan": "20"
+        },
+        {
+          "id": "9ff61c05-2744-56a6-b0d6-0dbcad7775e2",
+          "name": "Wi-Fi",
+          "ip": "192.168.30.252",
+          "mask": "255.255.255.0",
+          "vlan": "30"
+        },
+        {
+          "id": "9f4e50a7-ceaa-5654-9170-7ff108e7a403",
+          "name": "VoIP",
+          "ip": "192.168.40.252",
+          "mask": "255.255.255.0",
+          "vlan": "40"
+        },
+        {
+          "id": "521f67e2-bb59-55f1-b55c-78bfb94f3966",
+          "name": "Guests",
+          "ip": "192.168.50.252",
+          "mask": "255.255.255.0",
+          "vlan": "50"
+        }
+      ],
+      "redundancy": {
+        "mode": "ha",
+        "group": "FW-HA"
+      },
+      "firmware": "FortiOS 7.4.7",
+      "purchaseDate": "2024-03-12",
+      "warrantyEnd": "2027-03-12",
+      "supportEnd": "2029-03-12",
+      "ipv6": "2001:db8:10::252",
+      "routing": "static",
+      "routes": "0.0.0.0/0 → 192.168.1.1"
+    },
+    {
+      "id": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "type": "switch",
+      "name": "Core switch",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "Ubiquiti",
+      "model": "USW-Pro-24-PoE",
+      "serial": "",
+      "location": "",
+      "ip": "192.168.10.2",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "10, 20, 30, 40, 50",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "9483dd40-8cd7-4265-b78f-cf939ce3a7a2",
+          "name": "Gi0/1",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "6249a70c-1b55-4cc9-ab5f-72fc4b11a791",
+          "name": "Gi0/2",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "f5506dfa-e605-4e9d-9195-7a39e72384bc",
+          "name": "Gi0/3",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "3e997bb6-4d50-459c-87ae-3621af3d0fa3",
+          "name": "Gi0/4",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "d07a68f3-c80c-419c-b998-f39bb7412ea8",
+          "name": "Gi0/5",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "cc035d5f-b739-4791-bad9-e30703bb44bd",
+          "name": "Gi0/6",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "a8c782a6-7ce2-4a62-a66d-f2a277db2dc0",
+          "name": "Gi0/7",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "d7fc7cd1-6f1b-4d0b-8f08-fbb56e40bbdf",
+          "name": "Gi0/8",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "af3ec927-a98a-44af-9f75-04ecfc537917",
+          "name": "Gi0/9",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "efc63a62-cffd-4810-bd39-a97d4898dd82",
+          "name": "Gi0/10",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "a2a8640c-7791-42d1-b0af-724e4e3bb6f0",
+          "name": "Gi0/11",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "522571f9-4e8a-41ee-95cc-ae5f3fedef83",
+          "name": "Gi0/12",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "0c85a354-b321-4125-92de-a1861eb996ef",
+          "name": "Gi0/13",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "3f98a2c6-2668-4386-af5e-2f4b5136fd10",
+          "name": "Gi0/14",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "22a0405b-7e76-472d-903a-b9dfc61f0d64",
+          "name": "Gi0/15",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "816d64d4-ca82-4e1b-87a2-9864e144bbdd",
+          "name": "Gi0/16",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "5cbd04d9-4e12-4d01-8f0f-e3d32473a092",
+          "name": "Gi0/17",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "f014d81a-70d4-44dc-a598-97ed2dead325",
+          "name": "Gi0/18",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "674d85fd-c273-4064-bdd9-d94b454aa19c",
+          "name": "Gi0/19",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "752f283a-99f6-468e-9508-70459d55c2d6",
+          "name": "Gi0/20",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "e01e9216-d17a-4324-8b4d-a57938beb87b",
+          "name": "Gi0/21",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "724426ed-5360-475c-8579-d574ad2217db",
+          "name": "Gi0/22",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "d9da80ae-1b22-425e-afa9-80d0f0734375",
+          "name": "Gi0/23",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "52d739f9-52d2-4ad2-ab8b-edf9971297cc",
+          "name": "Gi0/24",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "0d82ec1b-8b05-487b-9147-742d1a89a4b4",
+          "name": "Te0/25",
+          "type": "SFP+",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "28c7872c-9deb-482e-ac5e-a09bcecc514f",
+          "name": "Te0/26",
+          "type": "SFP+",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:ubiquiti",
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "rackDepth": 400,
+      "firmware": "7.1.66",
+      "purchaseDate": "2023-01-16",
+      "warrantyEnd": "2027-01-15"
+    },
+    {
+      "id": "9bf5e572-e17f-4967-813e-70d975bbe3f2",
+      "type": "switch",
+      "name": "Ground floor switch",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "Netgear",
+      "model": "GS316EP",
+      "serial": "",
+      "location": "Ground floor closet",
+      "ip": "192.168.10.3",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "10, 30, 40, 50",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "67c0d353-9f89-4d6a-96b1-48aad3cef3e7",
+          "name": "Gi0/1",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "c9b4fcca-2a71-4bc0-8888-bfd39bccf8cf",
+          "name": "Gi0/2",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "124a927a-a6d4-4730-9eb4-41e97047b996",
+          "name": "Gi0/3",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "aee4f0ce-ddcb-4d6d-ba24-19cf6ac42773",
+          "name": "Gi0/4",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "4852fa05-cd8d-4243-84e0-0d644ad12ac9",
+          "name": "Gi0/5",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "2e29dc1b-4d7c-443c-9ee6-6496cf3bb977",
+          "name": "Gi0/6",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "b0901db9-48e2-4607-bfcc-26ebb4073b2a",
+          "name": "Gi0/7",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "f633d5d2-574f-4773-8a2b-50835c32f25d",
+          "name": "Gi0/8",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "6c5d0818-d433-4411-b09e-cefb353d998e",
+          "name": "Gi0/9",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "f703cec5-7f93-4da9-8eb0-7a6abb206ca3",
+          "name": "Gi0/10",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "1d696baf-dad5-4bc7-9438-f071821fa772",
+          "name": "Gi0/11",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "39f05dc4-3e18-4aea-9183-b0ed3183aff1",
+          "name": "Gi0/12",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "b59b876c-50af-4f03-85fa-a877521be70d",
+          "name": "Gi0/13",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "63022b5e-7915-41c3-8e5f-aa7a312cc050",
+          "name": "Gi0/14",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "f4fd2e5c-61c5-4df3-8933-b124d81b2fd5",
+          "name": "Gi0/15",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "9ff2a025-652d-46b8-b661-de55f03b7368",
+          "name": "Gi0/16",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:netgear",
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "firmware": "10.0.3",
+      "status": "retiring",
+      "supportEnd": "2026-12-31"
+    },
+    {
+      "id": "3fd044ef-81f1-4080-a58a-ac469b9540b6",
+      "type": "hypervisor",
+      "name": "Proxmox PVE-01",
+      "locked": false,
+      "description": "",
+      "manufacturer": "Dell",
+      "model": "PowerEdge R650",
+      "serial": "DL-R650-7781",
+      "location": "",
+      "ip": "192.168.20.10",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "20",
+      "notes": "",
+      "adminUrl": "https://192.168.20.10:8006",
+      "extra": "",
+      "ports": [
+        {
+          "id": "9439b6b5-200a-4745-8704-8df02a26ad60",
+          "name": "eno1",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "eaf76a6a-1c6f-42b6-98e4-823d9b0440e5",
+          "name": "eno2",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "7ae5819b-2fb8-4d76-997a-0ff2a16332d2",
+          "name": "enp65s0f0",
+          "type": "SFP+",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "03e49716-55f5-4117-8716-e1dc896e2c86",
+          "name": "enp65s0f1",
+          "type": "SFP+",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:proxmox",
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "rackDepth": 750,
+      "firmware": "Proxmox VE 9.0",
+      "ipv6": "2001:db8:20::10",
+      "purchaseDate": "2025-06-02",
+      "warrantyEnd": "2030-06-02"
+    },
+    {
+      "id": "21b7e153-76bb-48d3-8c64-3d2d20712811",
+      "type": "vm",
+      "name": "Nextcloud",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "",
+      "model": "",
+      "serial": "",
+      "location": "",
+      "ip": "192.168.20.21",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "20",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "51d935b1-8d14-40e9-b091-71cdf8d17afe",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:nextcloud",
+      "hostId": "3fd044ef-81f1-4080-a58a-ac469b9540b6",
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d"
+    },
+    {
+      "id": "63980076-512e-4bec-bdb5-283079ed81da",
+      "type": "vm",
+      "name": "Vaultwarden",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "",
+      "model": "",
+      "serial": "",
+      "location": "",
+      "ip": "192.168.20.22",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "20",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "186b719f-8393-476c-959d-ac16c4156c8f",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:vaultwarden",
+      "hostId": "3fd044ef-81f1-4080-a58a-ac469b9540b6",
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d"
+    },
+    {
+      "id": "85593006-553e-41fd-8388-c3a2e0c67a7b",
+      "type": "vm",
+      "name": "Docker",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "",
+      "model": "",
+      "serial": "",
+      "location": "",
+      "ip": "192.168.20.23",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "20",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "0689dfe4-5447-40c1-a045-a5d12043eb5e",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:docker",
+      "hostId": "3fd044ef-81f1-4080-a58a-ac469b9540b6",
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d"
+    },
+    {
+      "id": "630e1a14-4fc5-40d5-9826-958ed60eba66",
+      "type": "nas",
+      "name": "NAS TrueNAS",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "iXsystems",
+      "model": "TrueNAS Mini R",
+      "serial": "",
+      "location": "",
+      "ip": "192.168.20.30",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "20",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "861802fd-2958-4a0b-97c1-9bdcc7e689c8",
+          "name": "eno1",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "ca1caa21-3fcb-4a23-a006-26b494c10e37",
+          "name": "eno2",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "83adba4a-55e4-4319-b65d-7d4ea009efbc",
+          "name": "enp1s0f0",
+          "type": "SFP+",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "cd79760a-ba84-4695-a9cd-d2b82e3e4299",
+          "name": "enp1s0f1",
+          "type": "SFP+",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:truenas",
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "services": [
+        {
+          "id": "82792250-1a6c-4645-b499-4eae5db9be01",
+          "name": "Backups"
+        }
+      ],
+      "rackDepth": 560,
+      "firmware": "TrueNAS 25.04",
+      "ipv6": "2001:db8:20::20"
+    },
+    {
+      "id": "e3d314fe-e240-4b09-b1ea-6ce38bb31e7d",
+      "type": "ups",
+      "name": "UPS",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "APC",
+      "model": "SMT1500RMI2U",
+      "serial": "",
+      "location": "",
+      "ip": "",
+      "mask": "",
+      "mac": "",
+      "vlan": "",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [],
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "inTopology": false,
+      "purchaseDate": "2021-02-20",
+      "warrantyEnd": "2026-03-01"
+    },
+    {
+      "id": "72051f95-9a1a-4261-8ba5-afe10907b9d6",
+      "type": "patch",
+      "name": "Patch panel A",
+      "locked": false,
+      "description": "",
+      "manufacturer": "",
+      "model": "",
+      "serial": "",
+      "location": "",
+      "ip": "",
+      "mask": "",
+      "mac": "",
+      "vlan": "",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "95d8c92c-718a-4bd1-9d7c-b1766351cf4b",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "bd9d57e7-2139-4575-883d-ca5ce1a82d50",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "1b7d1533-37a2-46a6-afd6-367c40a3bf1c",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "5635c342-7349-4968-86b5-24e75618e692",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "5382fbf3-6665-4e6b-adb6-f9a29cae418b",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "5b333019-af27-43ad-ad6b-28566b967697",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "bc0d3f16-8487-4b54-89e3-043488ddf3c6",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "5ea1ae23-ff23-4f9f-9540-8d75c5dcfe55",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "d6fd6c58-bd53-4fd9-9827-07ecc2bdfacd",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "477aaab1-6d69-48d6-ab21-fe526daf0e39",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "e4aa2bb4-8f23-4374-9a74-6add310f9d8f",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "8cf2f0f9-0dd4-40d0-9899-9786221128f1",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "c261eb45-b90b-4c11-8553-92cb008e0bfa",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "b2143985-b2ab-4e2f-9de5-491b2552f1c9",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "6ae097d1-aa61-4993-a489-36887fc210e1",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "d38e7cc9-ed8c-4525-af9b-35998c7e1f9c",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "4152fe89-b124-4d69-9593-69a74b63214f",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "28b6f23f-b61b-471f-8e46-4a5c5a88030f",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "89c92c30-4cd7-4991-baa0-5852293a41e5",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "e565f5e8-5a49-42f1-b0a8-a65466da9cb8",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "5d49e272-10fc-4379-bfa0-e231ad523664",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "f5b87d33-adae-45d1-a878-fca0bac0182c",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "626c2a9d-631e-4fab-8c9b-9cd9f940eb45",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "5afe1273-2a57-4d30-94b0-f7b71c9c4570",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d"
+    },
+    {
+      "id": "a455e761-dfe8-47b4-a4cc-ce01c77cacab",
+      "type": "wifi",
+      "name": "Open space access point",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "Ubiquiti",
+      "model": "U7 Pro",
+      "serial": "",
+      "location": "Open space",
+      "ip": "192.168.30.11",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "30",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "1dc1f5eb-4deb-410c-9ef2-7c91717ed522",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:ubiquiti",
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "wifiCoverageArea": 250,
+      "ssids": [
+        {
+          "id": "8249dfcd-6a59-5a20-9b7a-6bbbf61d82ef",
+          "name": "TopoFlow-Pro",
+          "vlan": "30"
+        },
+        {
+          "id": "039f54ea-8ddf-5a1e-b8bd-1167492aeba0",
+          "name": "TopoFlow-Guests",
+          "vlan": "50"
+        }
+      ]
+    },
+    {
+      "id": "9c6515dc-e377-4f58-a91b-b77c3960c72a",
+      "type": "wifi",
+      "name": "Meeting room access point",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "Ubiquiti",
+      "model": "U7 Pro",
+      "serial": "",
+      "location": "Meeting room",
+      "ip": "192.168.30.12",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "30",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "9bef234c-e659-4dde-bf3b-dca1aa4df29c",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:ubiquiti",
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "wifiPower": 17,
+      "ssids": [
+        {
+          "id": "8e423cac-e5b8-55fc-b39f-f8632194cfeb",
+          "name": "TopoFlow-Pro",
+          "vlan": "30"
+        },
+        {
+          "id": "411c95a7-b503-540b-9049-f3e0ce1a55d0",
+          "name": "TopoFlow-Guests",
+          "vlan": "50"
+        }
+      ],
+      "mounting": "dropCeiling"
+    },
+    {
+      "id": "79efb6e2-bfe4-49f2-8f43-c2fa9cacf9b8",
+      "type": "wifi",
+      "name": "First floor access point",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "Ubiquiti",
+      "model": "U6 Lite",
+      "serial": "",
+      "location": "First floor corridor",
+      "ip": "192.168.30.13",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "30",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "3b224026-9463-4141-9b0b-cec5a717bbb8",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:ubiquiti",
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "status": "planned"
+    },
+    {
+      "id": "ae2d3960-d044-4b04-b1d1-f1c5dc3a18e9",
+      "type": "printer",
+      "name": "Reception printer",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "HP",
+      "model": "LaserJet M428",
+      "serial": "",
+      "location": "Reception",
+      "ip": "192.168.10.50",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "10",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "9d936b64-208e-4a07-a708-5f3eb19d5ac2",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:hp",
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d"
+    },
+    {
+      "id": "dff734be-4d0c-42ae-aa35-a2d34da13fd5",
+      "type": "camera",
+      "name": "Entrance camera",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "",
+      "model": "",
+      "serial": "",
+      "location": "Reception",
+      "ip": "192.168.10.51",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "10",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "7f7d7759-f668-42c5-81ef-153df88ef3b8",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "cameraDirection": 225,
+      "cameraFov": 90,
+      "cameraRange": 9,
+      "mounting": "wall"
+    },
+    {
+      "id": "9c069876-3abf-4694-b8d5-a4e1ba59f09e",
+      "type": "phone",
+      "name": "Reception phone",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "",
+      "model": "",
+      "serial": "",
+      "location": "Reception",
+      "ip": "192.168.40.20",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "40",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "f8b3f229-0e7c-4632-bd61-d8df3e4f5b78",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "f4952fca-3678-4549-9e9a-c6c6f0e31ed8",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d"
+    },
+    {
+      "id": "fc16c409-106b-49d4-8556-c7c521feef6e",
+      "type": "computer",
+      "name": "Management laptop",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "",
+      "model": "",
+      "serial": "",
+      "location": "Director office",
+      "ip": "192.168.30.101",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "30",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "e04a637a-0cac-477e-a2fa-453e9341073d",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "wireless": true
+    },
+    {
+      "id": "fdd169fc-2aa0-4832-bd34-8c6215f3a244",
+      "type": "custom",
+      "name": "Monitoring Raspberry Pi",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "Raspberry Pi",
+      "model": "Pi 5",
+      "serial": "",
+      "location": "Server room",
+      "ip": "192.168.10.5",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "10",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "3a2e8823-969f-46a6-8298-f5083614c0ea",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:raspberry-pi",
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "customType": "Monitoring probe"
+    },
+    {
+      "id": "336f1474-6210-4c8d-bec3-4946014bcbfe",
+      "type": "solar",
+      "name": "Solar panels",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "Enphase",
+      "model": "IQ Gateway",
+      "serial": "",
+      "location": "Roof",
+      "ip": "192.168.10.60",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "10",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "f265609d-3757-42b4-83dc-c0c99eb0c990",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d"
+    },
+    {
+      "id": "cc3258f1-31bd-4607-a7bf-3a76182b9ae6",
+      "type": "box",
+      "name": "Box Free Pro",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "",
+      "model": "",
+      "serial": "",
+      "location": "",
+      "ip": "",
+      "mask": "",
+      "mac": "",
+      "vlan": "",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "7aa8d7b9-ebff-4f7a-a37b-d243dfe712d5",
+          "name": "LAN1",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "c2d2e45a-836b-4474-9125-7d520d72904c",
+          "name": "LAN2",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "2739276a-f445-4332-8931-88c06c2851a4",
+          "name": "LAN3",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "16092e96-18a8-46c9-9168-a475af4859a4",
+          "name": "LAN4",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:free",
+      "siteId": "db78a314-adb2-442b-8063-ccbea2a7018c",
+      "boxMode": "nat",
+      "publicIp": "198.51.100.20"
+    },
+    {
+      "id": "096623e4-4fd1-44c5-91f2-03981d54de31",
+      "type": "router",
+      "name": "Lyon router",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "Ubiquiti",
+      "model": "UniFi Cloud Gateway",
+      "serial": "",
+      "location": "",
+      "ip": "192.168.110.1",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "110",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "1f677f08-5ad5-4902-a3cd-5a19f14acaae",
+          "name": "WAN",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "f8a7139e-bef0-4420-94fc-857e29ab725b",
+          "name": "LAN1",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "ece6c0bc-2f72-4525-b8f2-395d06c098df",
+          "name": "LAN2",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "06da31fb-f20c-4f73-8cdb-b6a20b37297e",
+          "name": "LAN3",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:ubiquiti",
+      "siteId": "db78a314-adb2-442b-8063-ccbea2a7018c",
+      "interfaces": [
+        {
+          "id": "0a7b2732-043e-4af3-90c4-a6f32fe68a16",
+          "name": "WAN",
+          "ip": "192.168.2.2",
+          "mask": "255.255.255.0",
+          "vlan": ""
+        },
+        {
+          "id": "d1231a2a-fbe0-4c96-a8bc-a93b5c875fdf",
+          "name": "LAN",
+          "ip": "192.168.110.1",
+          "mask": "255.255.255.0",
+          "vlan": "110",
+          "primary": true
+        }
+      ],
+      "routing": "static",
+      "routes": "0.0.0.0/0 → 192.168.2.1"
+    },
+    {
+      "id": "486e2dae-2818-40c9-bc4b-70fefa00c6fc",
+      "type": "switch",
+      "name": "Lyon switch",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "Ubiquiti",
+      "model": "USW-Lite-16-PoE",
+      "serial": "",
+      "location": "",
+      "ip": "192.168.110.2",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "110",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "bba737c6-83bc-4ee5-9dfa-4c7564bb4300",
+          "name": "Gi0/1",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "38dca781-7d54-4453-a630-32e7eccbfa91",
+          "name": "Gi0/2",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "9eb5deea-1e1a-405b-92d0-757c63a99598",
+          "name": "Gi0/3",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "cb0a7357-7677-4d8e-a5d4-20fcb8686751",
+          "name": "Gi0/4",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "5f230b68-7144-4dd1-a16f-cb322aea0de1",
+          "name": "Gi0/5",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "4dd81845-3010-44a1-9ae8-5b0e62763699",
+          "name": "Gi0/6",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "fd6304d8-8a18-4bbd-afbb-e128a33de995",
+          "name": "Gi0/7",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "67fa7500-4bc9-4aaf-ac6d-2a050adc95c6",
+          "name": "Gi0/8",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "759b42db-c07c-49e7-8be6-f9abbc176749",
+          "name": "Gi0/9",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "a0f55efa-3199-41e2-936f-bdfd737764a1",
+          "name": "Gi0/10",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "fa2abe08-4604-44c3-b1b4-0abe327d0e76",
+          "name": "Gi0/11",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "314c1f90-7d10-4f5c-9baf-e54da1ec7d25",
+          "name": "Gi0/12",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "ba2418aa-c14f-4a08-bc08-422c10fbdb5f",
+          "name": "Gi0/13",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "87290a89-ddcf-4f37-833c-32dca91b07e1",
+          "name": "Gi0/14",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "a99006f8-66e2-4c08-8324-f88962313f10",
+          "name": "Gi0/15",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "e9c9cdf6-9c7c-47af-8eaa-2d569dc267c5",
+          "name": "Gi0/16",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:ubiquiti",
+      "siteId": "db78a314-adb2-442b-8063-ccbea2a7018c"
+    },
+    {
+      "id": "b26ee906-b8b7-4c33-a86e-459c584218f4",
+      "type": "wifi",
+      "name": "Lyon access point",
+      "locked": false,
+      "width": 256,
+      "autoHeight": true,
+      "description": "",
+      "manufacturer": "Ubiquiti",
+      "model": "U6 Lite",
+      "serial": "",
+      "location": "Open floor",
+      "ip": "192.168.110.11",
+      "mask": "255.255.255.0",
+      "mac": "",
+      "vlan": "110",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "da737df0-6b84-40cb-b131-b7c0bb9e18c8",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "iconId": "default:ubiquiti",
+      "siteId": "db78a314-adb2-442b-8063-ccbea2a7018c",
+      "ssids": [
+        {
+          "id": "c8e42bab-fa29-5ec6-9105-7af502a9f85d",
+          "name": "TopoFlow-Pro",
+          "vlan": "110"
+        }
+      ]
+    },
+    {
+      "id": "621d2771-d3ee-4dab-882b-53b97a53b8ba",
+      "type": "patch",
+      "name": "Lyon patch panel",
+      "locked": false,
+      "description": "",
+      "manufacturer": "",
+      "model": "",
+      "serial": "",
+      "location": "",
+      "ip": "",
+      "mask": "",
+      "mac": "",
+      "vlan": "",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [
+        {
+          "id": "ccab4c59-454c-493c-b17a-031b8f0ed791",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "242f21d3-9429-4a2f-baa6-077f73f795b1",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "57e1a1b7-7aee-4856-a8ce-ef797af26c7f",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "58549d46-c1ca-480a-ac8e-71922fa3b5c9",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "91faa93d-9aab-46e2-ad69-a20f88970210",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "5868a419-8641-469c-969f-3893a2cd6bec",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "aee5e433-f959-4af0-8077-92b0278d8f9b",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "5bf0e7f4-f3ce-4bba-87ac-031f21b618ef",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "f09ea7e1-3f3f-4362-9d69-4da853c695b7",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "766dd445-ce2f-4217-906e-de9a3686cfaf",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "df03a38d-470d-4201-9997-510b72028f77",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        },
+        {
+          "id": "c6240554-6480-4da3-b66a-df3dab9e7a4c",
+          "name": "",
+          "type": "RJ45",
+          "state": "Libre",
+          "vlan": "",
+          "comment": ""
+        }
+      ],
+      "siteId": "db78a314-adb2-442b-8063-ccbea2a7018c"
+    },
+    {
+      "id": "4beb2232-e8d8-476d-a695-d8fd0741c9fb",
+      "type": "rack",
+      "name": "Head office rack",
+      "locked": false,
+      "rackUnits": 24,
+      "description": "",
+      "manufacturer": "",
+      "model": "",
+      "serial": "",
+      "location": "Server room",
+      "ip": "",
+      "mask": "",
+      "mac": "",
+      "vlan": "",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [],
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "rackDepth": 800
+    },
+    {
+      "id": "65bee219-9c55-46df-b683-7323d044a1c3",
+      "type": "rack",
+      "name": "Lyon rack",
+      "locked": false,
+      "rackUnits": 12,
+      "description": "",
+      "manufacturer": "",
+      "model": "",
+      "serial": "",
+      "location": "Technical room",
+      "ip": "",
+      "mask": "",
+      "mac": "",
+      "vlan": "",
+      "notes": "",
+      "adminUrl": "",
+      "extra": "",
+      "ports": [],
+      "siteId": "db78a314-adb2-442b-8063-ccbea2a7018c",
+      "rackDepth": 600
+    }
+  ],
+  "connections": [
+    {
+      "id": "8d75e206-b507-4822-9dd4-42fc83f62d63",
+      "source": "0547f237-0600-4d65-bcfc-e357d565d5d6",
+      "target": "e002b68b-0ace-42a2-bff7-c96070472e0c",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "Fibre monomode",
+      "label": "",
+      "provider": "Orange",
+      "bandwidth": "2 Gb/s",
+      "color": "#eab308",
+      "width": 3,
+      "dashed": false,
+      "access": "ftth"
+    },
+    {
+      "id": "debd692c-072e-4553-8b3a-af776d964817",
+      "source": "0547f237-0600-4d65-bcfc-e357d565d5d6",
+      "target": "cc3258f1-31bd-4607-a7bf-3a76182b9ae6",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "Fibre monomode",
+      "label": "",
+      "provider": "Free",
+      "bandwidth": "1 Gb/s",
+      "color": "#eab308",
+      "width": 3,
+      "dashed": false,
+      "access": "ftth"
+    },
+    {
+      "id": "15ef256d-a3da-4421-b918-bd5ecbe05229",
+      "source": "b4ea1c71-d7e8-4448-9f30-d791c0513fb1",
+      "target": "0547f237-0600-4d65-bcfc-e357d565d5d6",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "785e7a03-85ff-4daf-ae40-16e1b04e48cc",
+      "source": "7558701e-59a7-42cb-b257-bacf71a71254",
+      "target": "0547f237-0600-4d65-bcfc-e357d565d5d6",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "273b4346-9caf-4d6e-b4d0-850fa1048286",
+      "source": "173a71c4-1185-4678-81a2-15c811d3d7f8",
+      "target": "b4ea1c71-d7e8-4448-9f30-d791c0513fb1",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "7992af83-46c7-49db-af73-d6a95fc57639",
+      "source": "e002b68b-0ace-42a2-bff7-c96070472e0c",
+      "target": "2e087bd5-1c7e-4912-aa1d-9b033d01dd52",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "89db5011-2443-4373-b102-cb0fbaee1bf1",
+      "source": "2e087bd5-1c7e-4912-aa1d-9b033d01dd52",
+      "target": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "ac94a832-2012-47a8-844e-064e3ead3ded",
+      "source": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "target": "9bf5e572-e17f-4967-813e-70d975bbe3f2",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false,
+      "aggregate": "LACP-1",
+      "bandwidth": "2 Gb/s"
+    },
+    {
+      "id": "ca7e5453-f167-45aa-ae0c-f13829d14bb4",
+      "source": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "target": "3fd044ef-81f1-4080-a58a-ac469b9540b6",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "DAC / Twinax",
+      "label": "",
+      "color": "#8b5cf6",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "bf3af0c9-dbb5-439b-9306-294610a7dc84",
+      "source": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "target": "630e1a14-4fc5-40d5-9826-958ed60eba66",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "DAC / Twinax",
+      "label": "",
+      "color": "#8b5cf6",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "d78d585f-f9bb-43e9-bfbd-e29d78265e73",
+      "source": "9bf5e572-e17f-4967-813e-70d975bbe3f2",
+      "target": "a455e761-dfe8-47b4-a4cc-ce01c77cacab",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "8027a378-f70f-4202-af42-21cb1123a4ed",
+      "source": "9bf5e572-e17f-4967-813e-70d975bbe3f2",
+      "target": "9c6515dc-e377-4f58-a91b-b77c3960c72a",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "b9078a06-bc08-4d59-9274-7a4a0cab7322",
+      "source": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "target": "79efb6e2-bfe4-49f2-8f43-c2fa9cacf9b8",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "0ecbda1f-533c-4e8d-988b-8561bd390ad6",
+      "source": "9bf5e572-e17f-4967-813e-70d975bbe3f2",
+      "target": "ae2d3960-d044-4b04-b1d1-f1c5dc3a18e9",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "ce448380-ba8e-4bf6-9953-7e6863ecb17e",
+      "source": "9bf5e572-e17f-4967-813e-70d975bbe3f2",
+      "target": "dff734be-4d0c-42ae-aa35-a2d34da13fd5",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "88f76a80-9411-453e-ae97-241a247c3a07",
+      "source": "9bf5e572-e17f-4967-813e-70d975bbe3f2",
+      "target": "9c069876-3abf-4694-b8d5-a4e1ba59f09e",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "191ce1c1-e8fd-4aa2-abda-c1bc5008243a",
+      "source": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "target": "fdd169fc-2aa0-4832-bd34-8c6215f3a244",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "34e6cc08-fd01-4244-8c50-73534662fede",
+      "source": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "target": "336f1474-6210-4c8d-bec3-4946014bcbfe",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "f1460fff-df96-431d-96af-0299538c7155",
+      "source": "cc3258f1-31bd-4607-a7bf-3a76182b9ae6",
+      "target": "096623e4-4fd1-44c5-91f2-03981d54de31",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "bda13ac7-5e4e-4fa1-a055-ee567e019877",
+      "source": "096623e4-4fd1-44c5-91f2-03981d54de31",
+      "target": "486e2dae-2818-40c9-bc4b-70fefa00c6fc",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "8a16cd49-2907-4997-bc1b-b64356db5fab",
+      "source": "486e2dae-2818-40c9-bc4b-70fefa00c6fc",
+      "target": "b26ee906-b8b7-4c33-a86e-459c584218f4",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false
+    },
+    {
+      "id": "a4416e3c-07f3-4b24-9dc9-ba49e5ec6458",
+      "source": "2e087bd5-1c7e-4912-aa1d-9b033d01dd52",
+      "target": "096623e4-4fd1-44c5-91f2-03981d54de31",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "VPN site-à-site",
+      "label": "IPsec Paris ⇄ Lyon",
+      "color": "#f97316",
+      "width": 3,
+      "dashed": false,
+      "waypoints": [
+        {
+          "x": 1152,
+          "y": 352
+        },
+        {
+          "x": 1888,
+          "y": 352
+        }
+      ]
+    },
+    {
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false,
+      "id": "336cd547-c12f-5563-b9e6-b80b35bbcacb",
+      "source": "e002b68b-0ace-42a2-bff7-c96070472e0c",
+      "target": "16785a3a-6a1e-5eea-9b99-508e79fa61b0"
+    },
+    {
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false,
+      "id": "9cee3cc8-a653-5af5-94c2-036779f3256a",
+      "source": "16785a3a-6a1e-5eea-9b99-508e79fa61b0",
+      "target": "5951e3ea-7847-4439-ac58-0a4f8727f550"
+    },
+    {
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "type": "RJ45 cuivre",
+      "label": "",
+      "color": "#0ea5e9",
+      "width": 3,
+      "dashed": false,
+      "id": "dbcbbfa4-531b-51bb-ac5a-6c08ea3fd975",
+      "source": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "target": "9bf5e572-e17f-4967-813e-70d975bbe3f2",
+      "aggregate": "LACP-1",
+      "bandwidth": "2 Gb/s"
+    }
+  ],
+  "physicalLinks": [
+    {
+      "id": "349111da-2e45-421d-b1ce-f5e288d64a0b",
+      "sourceDeviceId": "72051f95-9a1a-4261-8ba5-afe10907b9d6",
+      "sourcePortId": "95d8c92c-718a-4bd1-9d7c-b1766351cf4b",
+      "targetDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "targetPortId": "9483dd40-8cd7-4265-b78f-cf939ce3a7a2",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "de867fd5-9ef3-4b45-aefb-e39e2dff05d0",
+      "sourceDeviceId": "72051f95-9a1a-4261-8ba5-afe10907b9d6",
+      "sourcePortId": "bd9d57e7-2139-4575-883d-ca5ce1a82d50",
+      "targetDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "targetPortId": "6249a70c-1b55-4cc9-ab5f-72fc4b11a791",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "78d3f548-a39c-4373-b50c-0e93960bea73",
+      "sourceDeviceId": "72051f95-9a1a-4261-8ba5-afe10907b9d6",
+      "sourcePortId": "1b7d1533-37a2-46a6-afd6-367c40a3bf1c",
+      "targetDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "targetPortId": "f5506dfa-e605-4e9d-9195-7a39e72384bc",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "14d8592b-6742-406e-a995-f6ac9558e931",
+      "sourceDeviceId": "72051f95-9a1a-4261-8ba5-afe10907b9d6",
+      "sourcePortId": "5635c342-7349-4968-86b5-24e75618e692",
+      "targetDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "targetPortId": "3e997bb6-4d50-459c-87ae-3621af3d0fa3",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "b2805552-efab-41ec-b452-3fca7d18a31d",
+      "sourceDeviceId": "72051f95-9a1a-4261-8ba5-afe10907b9d6",
+      "sourcePortId": "5382fbf3-6665-4e6b-adb6-f9a29cae418b",
+      "targetDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "targetPortId": "d07a68f3-c80c-419c-b998-f39bb7412ea8",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "5c4a44bc-3f05-41ab-aed2-1bf0f80abc3a",
+      "sourceDeviceId": "72051f95-9a1a-4261-8ba5-afe10907b9d6",
+      "sourcePortId": "5b333019-af27-43ad-ad6b-28566b967697",
+      "targetDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "targetPortId": "cc035d5f-b739-4791-bad9-e30703bb44bd",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "38687608-e60f-4523-945b-74ff34839182",
+      "sourceDeviceId": "72051f95-9a1a-4261-8ba5-afe10907b9d6",
+      "sourcePortId": "bc0d3f16-8487-4b54-89e3-043488ddf3c6",
+      "targetDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "targetPortId": "a8c782a6-7ce2-4a62-a66d-f2a277db2dc0",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "ead46b91-a1dd-4fb3-8969-bbbe6d3559d5",
+      "sourceDeviceId": "72051f95-9a1a-4261-8ba5-afe10907b9d6",
+      "sourcePortId": "5ea1ae23-ff23-4f9f-9540-8d75c5dcfe55",
+      "targetDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "targetPortId": "d7fc7cd1-6f1b-4d0b-8f08-fbb56e40bbdf",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "713c18c0-a1b0-4acd-a419-f6f4f0adda6f",
+      "sourceDeviceId": "72051f95-9a1a-4261-8ba5-afe10907b9d6",
+      "sourcePortId": "d6fd6c58-bd53-4fd9-9827-07ecc2bdfacd",
+      "targetDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "targetPortId": "af3ec927-a98a-44af-9f75-04ecfc537917",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "7186d0c2-b493-47c4-8d09-2b82c32fb61d",
+      "sourceDeviceId": "72051f95-9a1a-4261-8ba5-afe10907b9d6",
+      "sourcePortId": "477aaab1-6d69-48d6-ab21-fe526daf0e39",
+      "targetDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "targetPortId": "efc63a62-cffd-4810-bd39-a97d4898dd82",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "1d2f14a7-0e46-4829-9828-bc742bea3a7b",
+      "sourceDeviceId": "72051f95-9a1a-4261-8ba5-afe10907b9d6",
+      "sourcePortId": "e4aa2bb4-8f23-4374-9a74-6add310f9d8f",
+      "targetDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "targetPortId": "a2a8640c-7791-42d1-b0af-724e4e3bb6f0",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "11429fda-bdd8-417a-92e2-fbba27342724",
+      "sourceDeviceId": "72051f95-9a1a-4261-8ba5-afe10907b9d6",
+      "sourcePortId": "8cf2f0f9-0dd4-40d0-9899-9786221128f1",
+      "targetDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "targetPortId": "522571f9-4e8a-41ee-95cc-ae5f3fedef83",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "1f120979-385e-4434-a62d-37637c4effd0",
+      "sourceDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "sourcePortId": "52d739f9-52d2-4ad2-ab8b-edf9971297cc",
+      "targetDeviceId": "2e087bd5-1c7e-4912-aa1d-9b033d01dd52",
+      "targetPortId": "70fc7469-fabf-487d-b4c9-5872808662ea",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "e91e6d3a-90f5-4845-b752-154e9a8687dc",
+      "sourceDeviceId": "2e087bd5-1c7e-4912-aa1d-9b033d01dd52",
+      "sourcePortId": "1f766d72-8d39-4bba-8628-f6af44d0cd52",
+      "targetDeviceId": "e002b68b-0ace-42a2-bff7-c96070472e0c",
+      "targetPortId": "37bc8d52-da94-4137-bdfa-c1cfff135739",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "1f3c9976-f197-4b17-803b-a6adfbf61b76",
+      "sourceDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "sourcePortId": "0d82ec1b-8b05-487b-9147-742d1a89a4b4",
+      "targetDeviceId": "3fd044ef-81f1-4080-a58a-ac469b9540b6",
+      "targetPortId": "7ae5819b-2fb8-4d76-997a-0ff2a16332d2",
+      "cableType": "DAC / Twinax",
+      "label": ""
+    },
+    {
+      "id": "835b3414-8ca7-43b2-aa5d-09df1b760553",
+      "sourceDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "sourcePortId": "28c7872c-9deb-482e-ac5e-a09bcecc514f",
+      "targetDeviceId": "630e1a14-4fc5-40d5-9826-958ed60eba66",
+      "targetPortId": "83adba4a-55e4-4319-b65d-7d4ea009efbc",
+      "cableType": "DAC / Twinax",
+      "label": ""
+    },
+    {
+      "id": "600097bb-ab7a-43ae-acd2-47446cbbd9bd",
+      "sourceDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "sourcePortId": "e01e9216-d17a-4324-8b4d-a57938beb87b",
+      "targetDeviceId": "3fd044ef-81f1-4080-a58a-ac469b9540b6",
+      "targetPortId": "9439b6b5-200a-4745-8704-8df02a26ad60",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "ec4f84c2-f406-40a1-8dfc-c64c986b0d91",
+      "sourceDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "sourcePortId": "724426ed-5360-475c-8579-d574ad2217db",
+      "targetDeviceId": "630e1a14-4fc5-40d5-9826-958ed60eba66",
+      "targetPortId": "861802fd-2958-4a0b-97c1-9bdcc7e689c8",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "ec2829a2-9a0d-437f-8820-0adc72715f50",
+      "sourceDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "sourcePortId": "5cbd04d9-4e12-4d01-8f0f-e3d32473a092",
+      "targetDeviceId": "9bf5e572-e17f-4967-813e-70d975bbe3f2",
+      "targetPortId": "67c0d353-9f89-4d6a-96b1-48aad3cef3e7",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "7dfaebef-5866-4b90-9493-eb9e98c84d19",
+      "sourceDeviceId": "621d2771-d3ee-4dab-882b-53b97a53b8ba",
+      "sourcePortId": "ccab4c59-454c-493c-b17a-031b8f0ed791",
+      "targetDeviceId": "486e2dae-2818-40c9-bc4b-70fefa00c6fc",
+      "targetPortId": "bba737c6-83bc-4ee5-9dfa-4c7564bb4300",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "5cb7c23e-3337-4926-a78e-8f0b28705f0c",
+      "sourceDeviceId": "621d2771-d3ee-4dab-882b-53b97a53b8ba",
+      "sourcePortId": "242f21d3-9429-4a2f-baa6-077f73f795b1",
+      "targetDeviceId": "486e2dae-2818-40c9-bc4b-70fefa00c6fc",
+      "targetPortId": "38dca781-7d54-4453-a630-32e7eccbfa91",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "796c602f-e74d-4be6-ac11-7c52cae5f8a9",
+      "sourceDeviceId": "621d2771-d3ee-4dab-882b-53b97a53b8ba",
+      "sourcePortId": "57e1a1b7-7aee-4856-a8ce-ef797af26c7f",
+      "targetDeviceId": "486e2dae-2818-40c9-bc4b-70fefa00c6fc",
+      "targetPortId": "9eb5deea-1e1a-405b-92d0-757c63a99598",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "abe3bd93-da9b-49c1-a387-69469035fddb",
+      "sourceDeviceId": "621d2771-d3ee-4dab-882b-53b97a53b8ba",
+      "sourcePortId": "58549d46-c1ca-480a-ac8e-71922fa3b5c9",
+      "targetDeviceId": "486e2dae-2818-40c9-bc4b-70fefa00c6fc",
+      "targetPortId": "cb0a7357-7677-4d8e-a5d4-20fcb8686751",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "674c91d0-ccb3-48e5-a3b1-a2621f05aac5",
+      "sourceDeviceId": "621d2771-d3ee-4dab-882b-53b97a53b8ba",
+      "sourcePortId": "91faa93d-9aab-46e2-ad69-a20f88970210",
+      "targetDeviceId": "486e2dae-2818-40c9-bc4b-70fefa00c6fc",
+      "targetPortId": "5f230b68-7144-4dd1-a16f-cb322aea0de1",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "ca60c1e8-d149-4de6-b946-50d96fb65012",
+      "sourceDeviceId": "621d2771-d3ee-4dab-882b-53b97a53b8ba",
+      "sourcePortId": "5868a419-8641-469c-969f-3893a2cd6bec",
+      "targetDeviceId": "486e2dae-2818-40c9-bc4b-70fefa00c6fc",
+      "targetPortId": "4dd81845-3010-44a1-9ae8-5b0e62763699",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "78b63a79-eb25-49e5-a1d9-7fcb919c26f6",
+      "sourceDeviceId": "486e2dae-2818-40c9-bc4b-70fefa00c6fc",
+      "sourcePortId": "e9c9cdf6-9c7c-47af-8eaa-2d569dc267c5",
+      "targetDeviceId": "096623e4-4fd1-44c5-91f2-03981d54de31",
+      "targetPortId": "f8a7139e-bef0-4420-94fc-857e29ab725b",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "cef53d45-b18c-484e-b4a2-ae8c9080e25b",
+      "sourceDeviceId": "096623e4-4fd1-44c5-91f2-03981d54de31",
+      "sourcePortId": "1f677f08-5ad5-4902-a3cd-5a19f14acaae",
+      "targetDeviceId": "cc3258f1-31bd-4607-a7bf-3a76182b9ae6",
+      "targetPortId": "7aa8d7b9-ebff-4f7a-a37b-d243dfe712d5",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "5661870c-050d-55d3-aa5f-8e4cdb1dee16",
+      "sourceDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "sourcePortId": "f014d81a-70d4-44dc-a598-97ed2dead325",
+      "targetDeviceId": "9bf5e572-e17f-4967-813e-70d975bbe3f2",
+      "targetPortId": "c9b4fcca-2a71-4bc0-8888-bfd39bccf8cf",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "3794d9fe-6b09-5449-b18a-0866c66df0a1",
+      "sourceDeviceId": "9bf5e572-e17f-4967-813e-70d975bbe3f2",
+      "sourcePortId": "124a927a-a6d4-4730-9eb4-41e97047b996",
+      "targetDeviceId": "a455e761-dfe8-47b4-a4cc-ce01c77cacab",
+      "targetPortId": "1dc1f5eb-4deb-410c-9ef2-7c91717ed522",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "88901b7a-f05a-5636-b803-95e7a83142cf",
+      "sourceDeviceId": "9bf5e572-e17f-4967-813e-70d975bbe3f2",
+      "sourcePortId": "aee4f0ce-ddcb-4d6d-ba24-19cf6ac42773",
+      "targetDeviceId": "9c6515dc-e377-4f58-a91b-b77c3960c72a",
+      "targetPortId": "9bef234c-e659-4dde-bf3b-dca1aa4df29c",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "47c0021f-588f-534b-8a88-0dedaa5910e3",
+      "sourceDeviceId": "9bf5e572-e17f-4967-813e-70d975bbe3f2",
+      "sourcePortId": "4852fa05-cd8d-4243-84e0-0d644ad12ac9",
+      "targetDeviceId": "ae2d3960-d044-4b04-b1d1-f1c5dc3a18e9",
+      "targetPortId": "9d936b64-208e-4a07-a708-5f3eb19d5ac2",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "5a16dbf1-10ef-522a-92e0-590b1a66da28",
+      "sourceDeviceId": "9bf5e572-e17f-4967-813e-70d975bbe3f2",
+      "sourcePortId": "2e29dc1b-4d7c-443c-9ee6-6496cf3bb977",
+      "targetDeviceId": "dff734be-4d0c-42ae-aa35-a2d34da13fd5",
+      "targetPortId": "7f7d7759-f668-42c5-81ef-153df88ef3b8",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "5d86f777-ecd9-5b84-94e3-020e13458fc2",
+      "sourceDeviceId": "9bf5e572-e17f-4967-813e-70d975bbe3f2",
+      "sourcePortId": "b0901db9-48e2-4607-bfcc-26ebb4073b2a",
+      "targetDeviceId": "9c069876-3abf-4694-b8d5-a4e1ba59f09e",
+      "targetPortId": "f8b3f229-0e7c-4632-bd61-d8df3e4f5b78",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "2722f0ce-187d-5a5f-9ff8-c6e4da35c979",
+      "sourceDeviceId": "72051f95-9a1a-4261-8ba5-afe10907b9d6",
+      "sourcePortId": "95d8c92c-718a-4bd1-9d7c-b1766351cf4b",
+      "targetDeviceId": "79efb6e2-bfe4-49f2-8f43-c2fa9cacf9b8",
+      "targetPortId": "3b224026-9463-4141-9b0b-cec5a717bbb8",
+      "cableType": "RJ45 cuivre",
+      "label": "",
+      "sourceRear": true
+    },
+    {
+      "id": "a9f07499-f489-5b43-b8fd-9564f71805a1",
+      "sourceDeviceId": "72051f95-9a1a-4261-8ba5-afe10907b9d6",
+      "sourcePortId": "bd9d57e7-2139-4575-883d-ca5ce1a82d50",
+      "targetDeviceId": "fdd169fc-2aa0-4832-bd34-8c6215f3a244",
+      "targetPortId": "3a2e8823-969f-46a6-8298-f5083614c0ea",
+      "cableType": "RJ45 cuivre",
+      "label": "",
+      "sourceRear": true
+    },
+    {
+      "id": "353ea766-3d14-525c-81dc-96a36516590c",
+      "sourceDeviceId": "72051f95-9a1a-4261-8ba5-afe10907b9d6",
+      "sourcePortId": "1b7d1533-37a2-46a6-afd6-367c40a3bf1c",
+      "targetDeviceId": "336f1474-6210-4c8d-bec3-4946014bcbfe",
+      "targetPortId": "f265609d-3757-42b4-83dc-c0c99eb0c990",
+      "cableType": "RJ45 cuivre",
+      "label": "",
+      "sourceRear": true
+    },
+    {
+      "id": "3bcd465b-4583-5efa-a322-1293527cca18",
+      "sourceDeviceId": "621d2771-d3ee-4dab-882b-53b97a53b8ba",
+      "sourcePortId": "ccab4c59-454c-493c-b17a-031b8f0ed791",
+      "targetDeviceId": "b26ee906-b8b7-4c33-a86e-459c584218f4",
+      "targetPortId": "da737df0-6b84-40cb-b131-b7c0bb9e18c8",
+      "cableType": "RJ45 cuivre",
+      "label": "",
+      "sourceRear": true
+    },
+    {
+      "id": "845e9001-69d2-54a4-b7e3-9a52ba3f22bf",
+      "sourceDeviceId": "5951e3ea-7847-4439-ac58-0a4f8727f550",
+      "sourcePortId": "d9da80ae-1b22-425e-afa9-80d0f0734375",
+      "targetDeviceId": "16785a3a-6a1e-5eea-9b99-508e79fa61b0",
+      "targetPortId": "cec6286b-201b-535d-997a-8aa1e6c5697b",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "34ac2f70-54d8-5ac5-8ab5-df1e8f2d5c0d",
+      "sourceDeviceId": "e002b68b-0ace-42a2-bff7-c96070472e0c",
+      "sourcePortId": "92a0bce9-808b-4649-bc6c-470399973398",
+      "targetDeviceId": "16785a3a-6a1e-5eea-9b99-508e79fa61b0",
+      "targetPortId": "6fb7ea94-5269-5aa4-bb2d-ffe273ec339d",
+      "cableType": "RJ45 cuivre",
+      "label": ""
+    },
+    {
+      "id": "273db6f4-c515-5a00-9a04-e54d2374908d",
+      "sourceDeviceId": "2e087bd5-1c7e-4912-aa1d-9b033d01dd52",
+      "sourcePortId": "f665b0d9-a91c-4501-ac26-3fc0b5b1b30d",
+      "targetDeviceId": "16785a3a-6a1e-5eea-9b99-508e79fa61b0",
+      "targetPortId": "01321994-db0b-50f6-a142-816332fb7052",
+      "cableType": "RJ45 cuivre",
+      "label": "HA"
+    }
+  ],
+  "vlans": [
+    {
+      "number": 10,
+      "name": "Management",
+      "network": "192.168.10.0/24"
+    },
+    {
+      "number": 20,
+      "name": "Servers",
+      "network": "192.168.20.0/24"
+    },
+    {
+      "number": 30,
+      "name": "Staff Wi-Fi",
+      "network": "192.168.30.0/24"
+    },
+    {
+      "number": 40,
+      "name": "Telephony",
+      "network": "192.168.40.0/24"
+    },
+    {
+      "number": 50,
+      "name": "Guests",
+      "network": "192.168.50.0/24"
+    },
+    {
+      "number": 110,
+      "name": "Lyon branch",
+      "network": "192.168.110.0/24"
+    }
+  ],
+  "titleBlock": {
+    "enabled": true,
+    "title": "Network infrastructure · Demo",
+    "author": "Example Corp",
+    "version": "v1.0",
+    "legend": true
+  },
+  "containers": [
+    {
+      "id": "7db2d5fe-4b0d-490c-bef8-174e16435da1",
+      "name": "VLAN 20 · Servers",
+      "color": "#7c3aed",
+      "width": 896,
+      "height": 544
+    },
+    {
+      "id": "6a295d39-81dd-4982-9ca0-5fa2f8f3e894",
+      "name": "Lyon branch office",
+      "color": "#0d9488",
+      "width": 384,
+      "height": 832
+    }
+  ],
+  "icons": [],
+  "rackPlacements": {
+    "72051f95-9a1a-4261-8ba5-afe10907b9d6": {
+      "rackId": "4beb2232-e8d8-476d-a695-d8fd0741c9fb",
+      "start": 23,
+      "height": 1
+    },
+    "5951e3ea-7847-4439-ac58-0a4f8727f550": {
+      "rackId": "4beb2232-e8d8-476d-a695-d8fd0741c9fb",
+      "start": 21,
+      "height": 1
+    },
+    "2e087bd5-1c7e-4912-aa1d-9b033d01dd52": {
+      "rackId": "4beb2232-e8d8-476d-a695-d8fd0741c9fb",
+      "start": 19,
+      "height": 1
+    },
+    "e002b68b-0ace-42a2-bff7-c96070472e0c": {
+      "rackId": "4beb2232-e8d8-476d-a695-d8fd0741c9fb",
+      "start": 17,
+      "height": 1
+    },
+    "3fd044ef-81f1-4080-a58a-ac469b9540b6": {
+      "rackId": "4beb2232-e8d8-476d-a695-d8fd0741c9fb",
+      "start": 10,
+      "height": 2
+    },
+    "630e1a14-4fc5-40d5-9826-958ed60eba66": {
+      "rackId": "4beb2232-e8d8-476d-a695-d8fd0741c9fb",
+      "start": 6,
+      "height": 2
+    },
+    "e3d314fe-e240-4b09-b1ea-6ce38bb31e7d": {
+      "rackId": "4beb2232-e8d8-476d-a695-d8fd0741c9fb",
+      "start": 1,
+      "height": 2
+    },
+    "621d2771-d3ee-4dab-882b-53b97a53b8ba": {
+      "rackId": "65bee219-9c55-46df-b683-7323d044a1c3",
+      "start": 11,
+      "height": 1
+    },
+    "486e2dae-2818-40c9-bc4b-70fefa00c6fc": {
+      "rackId": "65bee219-9c55-46df-b683-7323d044a1c3",
+      "start": 9,
+      "height": 1
+    },
+    "cc3258f1-31bd-4607-a7bf-3a76182b9ae6": {
+      "rackId": "65bee219-9c55-46df-b683-7323d044a1c3",
+      "start": 7,
+      "height": 1
+    },
+    "096623e4-4fd1-44c5-91f2-03981d54de31": {
+      "rackId": "65bee219-9c55-46df-b683-7323d044a1c3",
+      "start": 5,
+      "height": 1
+    },
+    "16785a3a-6a1e-5eea-9b99-508e79fa61b0": {
+      "rackId": "4beb2232-e8d8-476d-a695-d8fd0741c9fb",
+      "start": 20,
+      "height": 1
+    }
+  },
+  "plans": [
+    {
+      "id": "86708972-cba8-4894-be58-ce9df1250afd",
+      "name": "Ground floor",
+      "building": "Paris head office",
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "width": 1200,
+      "height": 800,
+      "pixelsPerMeter": 50,
+      "showDimensions": true,
+      "backgroundType": "none",
+      "walls": [
+        {
+          "x1": 100,
+          "y1": 100,
+          "x2": 1100,
+          "y2": 100,
+          "thicknessMeters": 0.2
+        },
+        {
+          "x1": 1100,
+          "y1": 100,
+          "x2": 1100,
+          "y2": 700,
+          "thicknessMeters": 0.2
+        },
+        {
+          "x1": 1100,
+          "y1": 700,
+          "x2": 100,
+          "y2": 700,
+          "thicknessMeters": 0.2
+        },
+        {
+          "x1": 100,
+          "y1": 700,
+          "x2": 100,
+          "y2": 100,
+          "thicknessMeters": 0.2
+        },
+        {
+          "x1": 450,
+          "y1": 100,
+          "x2": 450,
+          "y2": 400,
+          "thicknessMeters": 0.1
+        },
+        {
+          "x1": 100,
+          "y1": 400,
+          "x2": 650,
+          "y2": 400,
+          "thicknessMeters": 0.1
+        },
+        {
+          "x1": 780,
+          "y1": 400,
+          "x2": 1100,
+          "y2": 400,
+          "thicknessMeters": 0.1
+        },
+        {
+          "x1": 780,
+          "y1": 100,
+          "x2": 780,
+          "y2": 400,
+          "thicknessMeters": 0.1
+        },
+        {
+          "x1": 260,
+          "y1": 400,
+          "x2": 260,
+          "y2": 700,
+          "thicknessMeters": 0.12
+        }
+      ],
+      "placements": {
+        "4beb2232-e8d8-476d-a695-d8fd0741c9fb": {
+          "x": 140,
+          "y": 140
+        },
+        "a455e761-dfe8-47b4-a4cc-ce01c77cacab": {
+          "x": 620,
+          "y": 520
+        },
+        "9c6515dc-e377-4f58-a91b-b77c3960c72a": {
+          "x": 920,
+          "y": 230
+        },
+        "ae2d3960-d044-4b04-b1d1-f1c5dc3a18e9": {
+          "x": 300,
+          "y": 560
+        },
+        "dff734be-4d0c-42ae-aa35-a2d34da13fd5": {
+          "x": 900,
+          "y": 600
+        }
+      }
+    },
+    {
+      "id": "8eedce1e-0941-4eda-b8c0-ab0f8476fada",
+      "name": "First floor",
+      "building": "Paris head office",
+      "siteId": "1a291512-8fe3-4f59-bd7f-c160577f553d",
+      "width": 1000,
+      "height": 700,
+      "pixelsPerMeter": 50,
+      "showDimensions": true,
+      "backgroundType": "none",
+      "walls": [
+        {
+          "x1": 80,
+          "y1": 80,
+          "x2": 920,
+          "y2": 80,
+          "thicknessMeters": 0.2
+        },
+        {
+          "x1": 920,
+          "y1": 80,
+          "x2": 920,
+          "y2": 620,
+          "thicknessMeters": 0.2
+        },
+        {
+          "x1": 920,
+          "y1": 620,
+          "x2": 80,
+          "y2": 620,
+          "thicknessMeters": 0.2
+        },
+        {
+          "x1": 80,
+          "y1": 620,
+          "x2": 80,
+          "y2": 80,
+          "thicknessMeters": 0.2
+        },
+        {
+          "x1": 500,
+          "y1": 80,
+          "x2": 500,
+          "y2": 360,
+          "thicknessMeters": 0.1
+        },
+        {
+          "x1": 80,
+          "y1": 360,
+          "x2": 920,
+          "y2": 360,
+          "thicknessMeters": 0.1
+        }
+      ],
+      "placements": {
+        "79efb6e2-bfe4-49f2-8f43-c2fa9cacf9b8": {
+          "x": 480,
+          "y": 430
+        }
+      }
+    },
+    {
+      "id": "47903ec1-d1ea-4ec9-b7c7-c4ff6a054271",
+      "name": "Branch",
+      "building": "Lyon branch",
+      "siteId": "db78a314-adb2-442b-8063-ccbea2a7018c",
+      "width": 900,
+      "height": 600,
+      "pixelsPerMeter": 50,
+      "showDimensions": true,
+      "backgroundType": "none",
+      "walls": [
+        {
+          "x1": 60,
+          "y1": 60,
+          "x2": 840,
+          "y2": 60,
+          "thicknessMeters": 0.2
+        },
+        {
+          "x1": 840,
+          "y1": 60,
+          "x2": 840,
+          "y2": 540,
+          "thicknessMeters": 0.2
+        },
+        {
+          "x1": 840,
+          "y1": 540,
+          "x2": 60,
+          "y2": 540,
+          "thicknessMeters": 0.2
+        },
+        {
+          "x1": 60,
+          "y1": 540,
+          "x2": 60,
+          "y2": 60,
+          "thicknessMeters": 0.2
+        },
+        {
+          "x1": 320,
+          "y1": 60,
+          "x2": 320,
+          "y2": 300,
+          "thicknessMeters": 0.12
+        },
+        {
+          "x1": 60,
+          "y1": 300,
+          "x2": 320,
+          "y2": 300,
+          "thicknessMeters": 0.12
+        }
+      ],
+      "placements": {
+        "65bee219-9c55-46df-b683-7323d044a1c3": {
+          "x": 100,
+          "y": 100
+        },
+        "b26ee906-b8b7-4c33-a86e-459c584218f4": {
+          "x": 560,
+          "y": 280
+        }
+      }
+    }
+  ],
+  "view": {
+    "positions": {
+      "1a291512-8fe3-4f59-bd7f-c160577f553d": {
+        "x": 0,
+        "y": 0
+      },
+      "db78a314-adb2-442b-8063-ccbea2a7018c": {
+        "x": 1920,
+        "y": 0
+      },
+      "0547f237-0600-4d65-bcfc-e357d565d5d6": {
+        "x": 640,
+        "y": 0
+      },
+      "b4ea1c71-d7e8-4448-9f30-d791c0513fb1": {
+        "x": 1088,
+        "y": 0
+      },
+      "7558701e-59a7-42cb-b257-bacf71a71254": {
+        "x": 1408,
+        "y": 0
+      },
+      "173a71c4-1185-4678-81a2-15c811d3d7f8": {
+        "x": 1088,
+        "y": 192
+      },
+      "e002b68b-0ace-42a2-bff7-c96070472e0c": {
+        "x": 640,
+        "y": 256
+      },
+      "2e087bd5-1c7e-4912-aa1d-9b033d01dd52": {
+        "x": 640,
+        "y": 448
+      },
+      "5951e3ea-7847-4439-ac58-0a4f8727f550": {
+        "x": 640,
+        "y": 640
+      },
+      "9bf5e572-e17f-4967-813e-70d975bbe3f2": {
+        "x": 192,
+        "y": 832
+      },
+      "3fd044ef-81f1-4080-a58a-ac469b9540b6": {
+        "x": 960,
+        "y": 832
+      },
+      "21b7e153-76bb-48d3-8c64-3d2d20712811": {
+        "x": 1172,
+        "y": 920
+      },
+      "63980076-512e-4bec-bdb5-283079ed81da": {
+        "x": 972,
+        "y": 1002
+      },
+      "85593006-553e-41fd-8388-c3a2e0c67a7b": {
+        "x": 972,
+        "y": 920
+      },
+      "630e1a14-4fc5-40d5-9826-958ed60eba66": {
+        "x": 1472,
+        "y": 832
+      },
+      "e3d314fe-e240-4b09-b1ea-6ce38bb31e7d": {
+        "x": 0,
+        "y": 6560
+      },
+      "72051f95-9a1a-4261-8ba5-afe10907b9d6": {
+        "x": 0,
+        "y": 6720
+      },
+      "a455e761-dfe8-47b4-a4cc-ce01c77cacab": {
+        "x": 0,
+        "y": 1408
+      },
+      "9c6515dc-e377-4f58-a91b-b77c3960c72a": {
+        "x": 288,
+        "y": 1408
+      },
+      "79efb6e2-bfe4-49f2-8f43-c2fa9cacf9b8": {
+        "x": 288,
+        "y": 1600
+      },
+      "ae2d3960-d044-4b04-b1d1-f1c5dc3a18e9": {
+        "x": 576,
+        "y": 1408
+      },
+      "dff734be-4d0c-42ae-aa35-a2d34da13fd5": {
+        "x": 864,
+        "y": 1408
+      },
+      "9c069876-3abf-4694-b8d5-a4e1ba59f09e": {
+        "x": 1152,
+        "y": 1408
+      },
+      "fc16c409-106b-49d4-8556-c7c521feef6e": {
+        "x": 0,
+        "y": 1600
+      },
+      "fdd169fc-2aa0-4832-bd34-8c6215f3a244": {
+        "x": 576,
+        "y": 1600
+      },
+      "336f1474-6210-4c8d-bec3-4946014bcbfe": {
+        "x": 864,
+        "y": 1600
+      },
+      "cc3258f1-31bd-4607-a7bf-3a76182b9ae6": {
+        "x": 2048,
+        "y": 256
+      },
+      "096623e4-4fd1-44c5-91f2-03981d54de31": {
+        "x": 2048,
+        "y": 448
+      },
+      "486e2dae-2818-40c9-bc4b-70fefa00c6fc": {
+        "x": 2048,
+        "y": 640
+      },
+      "b26ee906-b8b7-4c33-a86e-459c584218f4": {
+        "x": 2048,
+        "y": 832
+      },
+      "621d2771-d3ee-4dab-882b-53b97a53b8ba": {
+        "x": 0,
+        "y": 8960
+      },
+      "7db2d5fe-4b0d-490c-bef8-174e16435da1": {
+        "x": 896,
+        "y": 768
+      },
+      "6a295d39-81dd-4982-9ca0-5fa2f8f3e894": {
+        "x": 1984,
+        "y": 192
+      },
+      "4beb2232-e8d8-476d-a695-d8fd0741c9fb": {
+        "x": 0,
+        "y": 1920
+      },
+      "65bee219-9c55-46df-b683-7323d044a1c3": {
+        "x": 384,
+        "y": 1920
+      },
+      "16785a3a-6a1e-5eea-9b99-508e79fa61b0": {
+        "x": 320,
+        "y": 448
+      }
+    },
+    "grid": true,
+    "snap": true,
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 0.75
+    }
+  }
+}

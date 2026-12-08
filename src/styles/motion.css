@@ -1,0 +1,76 @@
+/* Motion: short, discreet animations, loaded last. Nothing here changes where anything sits once
+   the animation is over, and everything stops for people who ask their system for less motion. */
+
+:root{
+  --motion-fast: .14s;
+  --motion-base: .22s;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes fade-in{ from{ opacity: 0; } }
+@keyframes rise-in{ from{ opacity: 0; transform: translateY(8px); } }
+@keyframes pop-in{ from{ opacity: 0; transform: translateY(6px) scale(.98); } }
+/* The toast is centred with translateX(-50%): the animation has to keep it. */
+@keyframes toast-in{ from{ opacity: 0; transform: translate(-50%, -8px); } }
+
+/* Things that appear. A workspace only fades: moving it would disturb the diagram's measurements. */
+.app-workspace-content > *{ animation: fade-in var(--motion-base) ease-out; }
+dialog.modal[open]{ animation: pop-in var(--motion-base) var(--ease-out); }
+dialog.modal[open]::backdrop{ animation: fade-in var(--motion-base) ease-out; }
+.inspector{ animation: fade-in var(--motion-fast) ease-out; }
+.toast{ animation: toast-in var(--motion-base) var(--ease-out); }
+.update-banner{ animation: rise-in var(--motion-base) var(--ease-out); }
+
+/* Controls answer the pointer. */
+.primary,
+.secondary,
+.icon-button,
+.workspace-rail-item,
+.mode-switch button,
+.header-search,
+.library-item,
+.library-add,
+.rack-inventory-item{
+  transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease, transform var(--motion-fast) var(--ease-out);
+}
+.primary:hover:not(:disabled){ transform: translateY(-1px); box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 28%, transparent); }
+.primary:active:not(:disabled),
+.secondary:active:not(:disabled),
+.icon-button:active:not(:disabled),
+.workspace-rail-item:active{ transform: scale(.96); }
+.workspace-rail-item svg{ transition: transform var(--motion-fast) var(--ease-out); }
+.workspace-rail-item:hover svg{ transform: scale(1.1); }
+
+/* What is on the diagram and in the racks highlights softly. No transform on the cards: React Flow
+   and the cable routing measure them. */
+.device-node,
+.rack-installed-device{ transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease; }
+
+/* Optional traffic along the cables of the diagram (menu Affichage). */
+.cable-pulse{
+  stroke: var(--surface);
+  stroke-linecap: round;
+  stroke-dasharray: 2 70;
+  pointer-events: none;
+  animation: cable-flow 2.6s linear infinite;
+}
+
+@keyframes cable-flow{ to{ stroke-dashoffset: -72; } }
+
+@media (prefers-reduced-motion: reduce){
+  .cable-pulse{ display: none; }
+  .app-workspace-content > *,
+  dialog.modal[open],
+  dialog.modal[open]::backdrop,
+  .inspector,
+  .toast,
+  .update-banner,
+  .save-menu-list{ animation: none; }
+  .primary:hover:not(:disabled),
+  .primary:active:not(:disabled),
+  .secondary:active:not(:disabled),
+  .icon-button:active:not(:disabled),
+  .workspace-rail-item:active,
+  .workspace-rail-item:hover svg{ transform: none; }
+}

@@ -1,0 +1,316 @@
+/* Addressing (Adressage) workspace: the IP / mask / VLAN table and its warnings. */
+
+.ip-mask-error,
+.field > .ip-mask-error{ color: var(--danger); font-size: 12px; font-weight: 500; }
+
+/* Addressing plan workspace. */
+
+.addressing-workspace{
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 24px;
+  overflow-y: auto;
+  background: var(--bg);
+}
+
+.addressing-heading{ display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+
+.addressing-heading h1{ margin: 1px 0 4px; color: var(--text); font-size: 25px; font-weight: 650; letter-spacing: -0.025em; }
+
+.addressing-heading p{ margin: 0; color: var(--muted); font-size: 12px; }
+
+.addressing-summary{ display: flex; gap: 8px; flex-wrap: wrap; }
+
+.addressing-summary > span{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.addressing-summary strong{ color: var(--text); }
+
+.addressing-summary .has-issues{ border-color: color-mix(in srgb, var(--warning) 40%, var(--line)); color: var(--warning); }
+
+.addressing-summary .has-issues strong{ color: var(--warning); }
+
+.addressing-import{ display: inline-flex; align-items: center; gap: 6px; }
+
+/* « Ajouter une adresse » under a table of lines. */
+.addressing-table tr.addressing-add-row td{ height: 38px; padding-left: 10px; border-bottom: 0; }
+
+.addressing-sheet{
+  /* Its full height: the plan and the VLAN list follow each other, the workspace scrolls. */
+  flex: none;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--workspace-panel-radius);
+  background: var(--surface);
+}
+
+.addressing-tools{ display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+
+.addressing-table-scroll{ position: relative; overflow-x: auto; }
+
+.addressing-table{ width: 100%; min-width: 980px; border-collapse: collapse; font-size: 13px; }
+
+.addressing-table th{
+  height: 38px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.addressing-table td{ padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+
+.addressing-table th:first-child,
+.addressing-table td:first-child{ padding-left: 14px; width: 23%; }
+
+.addressing-table tr.has-issues td{ background: color-mix(in srgb, var(--warning) 5%, var(--surface)); }
+
+.addressing-device{ display: flex; align-items: center; gap: 9px; min-width: 0; }
+
+.addressing-device .addressing-symbol.network-symbol{ width: 30px; height: 30px; flex: 0 0 30px; }
+
+/* The name and type; the symbol beside them keeps its own centring. */
+
+.addressing-device strong{ overflow: hidden; color: var(--text); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+
+.addressing-device small{ color: var(--muted); font-size: 11px; }
+
+.addressing-locate{ width: 28px; height: 28px; color: var(--muted); opacity: 0.7; }
+
+.addressing-locate:hover{ color: var(--accent); opacity: 1; }
+
+.addressing-site{ color: var(--muted); white-space: nowrap; }
+
+.addressing-input{
+  width: 100%;
+  min-width: 90px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.addressing-input:hover:not(:disabled){ border-color: var(--line); background: var(--input); }
+
+.addressing-input:focus{ border-color: var(--accent); background: var(--input); outline: 0; }
+
+.addressing-input[aria-invalid="true"]{ border-color: color-mix(in srgb, var(--warning) 60%, transparent); color: var(--warning); }
+
+.addressing-check{ min-width: 220px; }
+
+.addressing-check ul{ margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+
+.addressing-check li{ display: flex; align-items: flex-start; gap: 6px; color: var(--warning); font-size: 12px; line-height: 1.4; }
+
+.addressing-check li svg{ flex: 0 0 auto; margin-top: 2px; }
+
+.addressing-ok{ display: inline-flex; align-items: center; gap: 5px; color: var(--success); font-size: 12px; }
+
+.addressing-table td.addressing-empty{ padding: 34px 14px; color: var(--muted); text-align: center; }
+
+@media (max-width: 680px){
+  .addressing-workspace{ padding: 14px 12px; }
+  .addressing-heading h1{ font-size: 21px; }
+}
+
+[data-theme="dark"] :is(.rack-inventory-empty, .quick-search-hint, .quick-search-copy small,
+  .inventory-copy small,
+  .addressing-ok, .addressing-summary span, .mini-switch,
+  .space-empty-state p, .modal-body p, .primary, .secondary,
+  .addressing-table td small, .project-list small
+){ font-size: 13px; }
+
+/* The project's VLAN list, under the addressing plan. */
+.vlan-tools{ justify-content: space-between; }
+
+.vlan-tools h2{ margin: 0 0 2px; color: var(--text); font-size: 15px; font-weight: 650; }
+
+.vlan-tools p{ margin: 0; color: var(--muted); font-size: 12px; }
+
+.vlan-add{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.vlan-add .addressing-input{ width: auto; border-color: var(--line); background: var(--input); font-family: inherit; }
+
+.vlan-add .addressing-input:first-child{ width: 110px; min-width: 0; }
+
+.vlan-add button{ display: inline-flex; align-items: center; gap: 6px; }
+
+.addressing-table.vlan-table{ min-width: 1100px; }
+
+.vlan-table th:first-child,
+.vlan-table td:first-child{ width: 90px; }
+
+/* Names and descriptions in the text font; addresses keep the monospace one. */
+.addressing-input.is-text{ font-family: inherit; }
+
+/* A DNS taken from the VLAN, not typed on the host. */
+.addressing-input.is-inherited{ color: var(--muted); }
+
+.vlan-number{ color: var(--text); font-family: var(--font-mono); font-weight: 600; }
+
+.vlan-open{ padding: 2px 6px; border-radius: 4px; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.vlan-open:hover{ background: var(--hover); }
+
+/* Values worked out from the network: read, not typed. */
+.vlan-computed{ color: var(--muted); font-family: var(--font-mono); font-size: 12.5px; white-space: nowrap; }
+
+/* Pages of the plan: the overview, one per VLAN, out of any VLAN, every address. */
+.addressing-tabs{ flex: none; display: flex; gap: 2px; overflow-x: auto; padding: 3px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); scrollbar-width: thin; }
+
+.addressing-tabs button{ flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 5px; color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+
+.addressing-tabs button:hover{ color: var(--text); }
+
+.addressing-tabs button[aria-selected="true"]{ background: color-mix(in srgb, var(--accent) 10%, var(--surface)); color: var(--accent); }
+
+.addressing-tabs small{ min-width: 18px; padding: 0 5px; border-radius: 999px; background: var(--bg); color: var(--muted); font-size: 11px; text-align: center; }
+
+/* A VLAN's page: its heading as label / value facts, then its reserved addresses and DHCP range. */
+.vlan-sheet-title h2{ margin: 0; color: var(--accent); font-size: 17px; font-weight: 700; }
+
+.vlan-sheet-title h2 span{ color: var(--text); font-weight: 600; }
+
+.vlan-facts{ display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 18px; margin: 0; padding: 12px 14px 14px; }
+
+.vlan-fact{ display: grid; gap: 2px; min-width: 0; }
+
+.vlan-fact.is-wide{ grid-column: span 2; }
+
+.vlan-fact dt{ color: var(--muted); font-size: 11.5px; font-weight: 600; }
+
+.vlan-fact dd{ min-height: 32px; display: flex; align-items: center; margin: 0; color: var(--text); font-family: var(--font-mono); font-size: 13px; }
+
+/* Fields of the heading look like fields, empty or not; names and descriptions in the text font. */
+.vlan-fact dd > .addressing-input{ border-color: var(--line); background: var(--input); }
+
+.vlan-fact dd > .addressing-input.is-text{ font-family: var(--font-ui); }
+
+/* An address is never cut: its column keeps room for « 192.168.110.254/24 ». */
+.addressing-input.is-address{ min-width: 150px; }
+
+.vlan-table .addressing-input.is-text{ min-width: 140px; }
+
+.addressing-table.host-table{ min-width: 1280px; }
+
+.host-table .addressing-input.is-text{ min-width: 130px; }
+
+.host-table .addressing-input.is-wide{ min-width: 190px; }
+
+.vlan-actions{ width: 44px; text-align: right; }
+
+/* The message after an import, the search field and « Ajouter une adresse ». */
+.addressing-notice{ min-height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 11px; border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line)); border-radius: 5px; background: color-mix(in srgb, var(--accent) 6%, var(--surface)); color: var(--text); font-size: 13.5px; }
+
+.addressing-notice button{ display: grid; place-items: center; width: 24px; height: 24px; color: var(--muted); }
+
+.addressing-search input{ width: 100%; min-width: 0; border: 0; outline: 0; color: var(--text); background: transparent; }
+
+.addressing-add{ display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 5px; color: var(--muted); font-size: 12.5px; }
+
+.addressing-add:hover:not(:disabled){ color: var(--accent); background: var(--hover); }
+
+/* Side panels, headings and search fields of every workspace. These shared rules stand here, after
+   the workspaces' own files, because they correct some of their rules. */
+.library,
+.space-sidebar{
+  width: clamp(290px, 22vw, 340px);
+  flex: 0 0 clamp(290px, 22vw, 340px);
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: var(--workspace-panel-radius);
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
+}
+
+.library > .panel-heading,
+.space-sidebar-heading{
+  min-height: 58px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-heading h2,
+.space-sidebar-heading h2{
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.library .search,
+.space-search,
+.addressing-search{
+  height: var(--workspace-control-height);
+  min-height: var(--workspace-control-height);
+  margin: 10px 12px 12px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+}
+
+.library .search input,
+.space-search input,
+.addressing-search input{ height: 100%; font-size: 13.5px; }
+
+.addressing-search{ flex: 1 1 260px; max-width: 420px; display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--muted); }
+
+.space-search:focus-within,
+.addressing-search:focus-within{ border-color: var(--accent); }
+
+.library .library-scroll,
+.space-inventory{ scrollbar-width: thin; }
+
+.space-heading{ min-height: 54px; margin-bottom: 4px; gap: 14px; }
+
+.space-heading h1{ font-size: 24px; font-weight: 650; letter-spacing: -.02em; }
+
+.space-heading p{ font-size: 13.5px; line-height: 1.5; }
+
+@media (max-width: 1000px){
+  .library,
+  .space-sidebar{ width: 270px; flex-basis: 270px; }
+}
+
+.danger,
+.rack-installed-device>button:hover,
+.plan-device>button:hover{ color: var(--danger) !important; }
+
+[data-theme="dark"] :is(.panel-heading h2, .space-sidebar-heading h2){ font-size: 15px; font-weight: 600; letter-spacing: -.005em; }
+
+.app.is-presenting .app-header,
+.app.is-presenting .workspace-rail,
+.app.is-presenting .library,
+.app.is-presenting .inspector,
+.app.is-presenting .toolbar,
+.app.is-presenting .zoom-control,
+.app.is-presenting .react-flow__minimap,
+.app.is-presenting .react-flow__handle,
+.app.is-presenting .space-sidebar,
+.app.is-presenting .rack-sidebar-open{
+  display: none !important;
+}

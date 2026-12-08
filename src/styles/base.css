@@ -1,0 +1,244 @@
+/* Base: colour and size variables of the light and dark themes, then the plain HTML elements
+   (body, buttons, fields, headings). Everything else builds on these. */
+
+:root {
+  font-synthesis: none;
+  font-family: var(--font-ui);
+  font-optical-sizing: auto;
+  --surface: #ffffff;
+  --bg: #f4f6f9;
+  --line: #e7ebf0;
+  --text: #23282e;
+  --muted: #5a6572;
+  --accent: #0a66ee;
+  /* Ring around a selected cable or device: a light tint of the accent. */
+  --selection-halo: color-mix(in srgb, var(--accent) 35%, #ffffff);
+  --hover: #f1f4f8;
+  --input: #f4f6f9;
+  --node: #ffffff;
+  --warning: #a35f00;
+  color: var(--text);
+  background: var(--bg);
+  font-size: 14px;
+  --panel-shadow: 0 1px 2px rgb(16 24 40 / 5%), 0 4px 16px rgb(16 24 40 / 5%);
+  --font-ui: "Inter Variable", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --type-small: 12px;
+  --type-label: 13px;
+  --type-body: 14px;
+  --workspace-panel-radius: 14px;
+  --workspace-control-height: 34px;
+  --danger: #bd4242;
+  --success: #2e9d76;
+  --canvas-grid: #e9edf2;
+  --minimap-node: #7f97ab;
+  --minimap-container: #dbe4ec;
+  --minimap-mask: #ffffffc7;
+  --minimap-frame: #0a72f0;
+  --minimap-border: #c9d1da;
+  --cable-ethernet: #0ea5e9;
+  --cable-fibre: #eab308;
+  --cable-multimode: #06b6a4;
+  --cable-dac: #8b5cf6;
+  --cable-aoc: #ec4899;
+  --cable-sas: #78716c;
+  --cable-vpn: #f97316;
+  --cable-radio: #db2777;
+  --cable-internet: #0d9488;
+  --cable-service: #9160bd;
+  --edge-label-bg: #f1f4f7;
+  --edge-label-text: #587086;
+  --edge-label-selected: #1c627b;
+  --rack-rail: #303943;
+  --rack-device-bottom: #dbe1e6;
+  --rack-device-edge: #8794a0;
+  --plan-surface: var(--surface);
+  --plan-grid: #60798a0b;
+  --plan-wall: #53636a;
+  --plan-wall-active: #1689ad;
+  --plan-anchor: #1689ad;
+  --plan-label-text: #425a62;
+  --plan-label-halo: var(--surface);
+  --plan-area: #16765e;
+  --plan-area-fill: #3da78b12;
+  --plan-selection: #1989ad;
+  --modal-scrim: #172c4566;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+button {
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  background: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #338eab;
+  outline-offset: 3px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #488ba5 !important;
+  box-shadow: 0 0 0 3px #488ba51a;
+}
+
+a {
+  color: var(--accent);
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+input,
+select,
+textarea {
+  color: var(--text);
+  background: var(--input);
+}
+
+kbd {
+  font:
+    9px "Inter Variable",
+    sans-serif;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 5px;
+  background: var(--bg);
+}
+
+[data-theme="dark"] {
+  background: var(--bg);
+  color: var(--text);
+  --surface: #1e232b;
+  --bg: #15191f;
+  --line: #2e353f;
+  --text: #eceff4;
+  --muted: #b2bccb;
+  --accent: #6aa8ff;
+  --selection-halo: color-mix(in srgb, var(--accent) 45%, var(--surface));
+  --hover: #2a313b;
+  --input: #272d36;
+  --node: #2c333e;
+  --warning: #f2bc6d;
+  --danger: #f59c9c;
+  --success: #6fd3aa;
+  --canvas-grid: #232932;
+  --minimap-node: #a3b4c8;
+  --minimap-container: #46505e;
+  --minimap-mask: #1e232bcc;
+  --minimap-frame: #6aaeff;
+  --minimap-border: #5c6778;
+  --cable-ethernet: #38bdf8;
+  --cable-fibre: #facc15;
+  --cable-multimode: #2dd4bf;
+  --cable-dac: #a78bfa;
+  --cable-aoc: #f472b6;
+  --cable-sas: #a8a29e;
+  --cable-vpn: #fb923c;
+  --cable-radio: #f472b6;
+  --cable-internet: #2dd4bf;
+  --cable-service: #c4a1ea;
+  --edge-label-bg: #39414e;
+  --edge-label-text: #dfe6ee;
+  --edge-label-selected: #8fd3e6;
+  --rack-rail: #181d24;
+  --rack-device-bottom: #4a5361;
+  --rack-device-edge: #687486;
+  --plan-surface: #2f3642;
+  --plan-grid: #b9c8d00d;
+  --plan-wall: #aab6bc;
+  --plan-wall-active: #75cce0;
+  --plan-anchor: #75cce0;
+  --plan-label-text: #e3ebef;
+  --plan-label-halo: #2f3642;
+  --plan-area: #79d7b8;
+  --plan-area-fill: #46c7a01c;
+  --plan-selection: #75cce0;
+  --modal-scrim: #0a0d12b3;
+  --topology-node-border: #6f7d8f;
+  --panel-shadow: 0 2px 12px rgb(0 0 0 / 28%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+/* Shared typography: interface,
+section headings and technical values. */
+
+body {
+  margin: 0;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+*::before,
+*::after{
+    transition-duration: 0.01ms !important;
+  }
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible{
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+/* Theme-aware technical colors used by canvases and physical hardware. */
+
+input::placeholder,
+textarea::placeholder{
+  opacity: 1; color: color-mix(in srgb, var(--muted) 76%, transparent); }
+
+@keyframes rack-port-reject {
+  to{ transform: translateY(-1px); } }
+
+/* Dark topology nodes: lift the shared symbol surface and outer border. */
+
+@keyframes save-dot-pulse{
+  50%{ opacity: .4; transform: scale(.8); }
+}

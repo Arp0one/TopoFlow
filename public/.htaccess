@@ -1,0 +1,38 @@
+# TopoFlow on Infomaniak (Apache). Vite copies this file from public/ to the root of dist/.
+
+# HTTPS only. Both conditions are needed behind Infomaniak's proxy to avoid a redirect loop.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # The French page is the home page: /fr leads to it. "?fr" keeps it in French whatever the browser's language.
+  RewriteRule ^fr/?$ https://%{HTTP_HOST}/?fr [L,R=302]
+</IfModule>
+
+# Web app manifest (installable app): not in every Apache MIME list.
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Everything is served from this origin. Exceptions:
+  # - style 'unsafe-inline': React and React Flow set inline style attributes;
+  # - data: / blob: images, fonts and fetches: logos, plan backgrounds and PNG/PDF captures;
+  # - worker blob:: pdf.js fallback worker; frame data:: legacy PDF plan backgrounds without preview.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=()"
+
+  # Hashed build files never change; index.html is revalidated so a new version is picked up at once.
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  # The service worker and the manifest are revalidated too, so a deploy is noticed at the next visit.
+  <FilesMatch "(\.html|^sw\.js|\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

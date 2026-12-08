@@ -1,0 +1,37 @@
+name: 💡 Suggestion
+description: An idea for an improvement or a new feature.
+title: "[Suggestion] "
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your idea! First check that a similar suggestion is not already in the issues.
+        ⚠️ This issue will be public: do not put any real data in it.
+  - type: dropdown
+    id: workspace
+    attributes:
+      label: Area concerned
+      options:
+        - Topology
+        - Racks
+        - Floor plans
+        - Addressing
+        - Presentation mode (3D)
+        - Exports
+        - General
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: Your need
+      description: What you are trying to do and why it is difficult today.
+      placeholder: "E.g. I document door entry systems, but there is no suitable type."
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How you picture the solution (optional).

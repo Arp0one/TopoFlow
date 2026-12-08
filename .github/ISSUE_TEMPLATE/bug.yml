@@ -1,0 +1,83 @@
+name: 🐞 Bug
+description: Something does not work as expected.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report this problem.
+        ⚠️ **This issue will be public.** Do not attach your project (JSON file), and hide any IP address, machine name, floor plan or serial number on your screenshots.
+        For a security vulnerability, use [private reporting](../security/advisories/new).
+  - type: dropdown
+    id: workspace
+    attributes:
+      label: Where does the problem occur?
+      options:
+        - Topology
+        - Racks
+        - Floor plans
+        - Addressing
+        - Presentation mode (3D)
+        - Exports (PDF, PNG, SVG, Excel, JSON)
+        - My projects / import
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens?
+      description: Describe the problem in a few sentences.
+      placeholder: "E.g. when I move a camera near a wall, it does not snap to it."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Floor plans workspace
+        2. Drag a camera near a wall
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome / Edge / Brave
+        - Firefox
+        - Safari
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - Computer
+        - Tablet
+        - Phone
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots (optional)
+      description: Drag an image here, after hiding any real data.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I have not attached any real data (project, IP addresses, plans, serial numbers, passwords).
+          required: true
